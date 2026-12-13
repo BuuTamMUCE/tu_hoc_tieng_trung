@@ -9,7 +9,7 @@
   <!-- 👉 BƯỚC DUY NHẤT KHI NHÚNG GOOGLE SITES: DÁN LINK APPS SCRIPT VÀO ĐÂY   -->
   <!-- ======================================================================= -->
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZFcWQVyWGOTEDRFWuD2BwT2GluH7Mzl3yjTIaUaMXa6xQ9j5H5DHHueV41Tfg4jHyjA/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAITanjRP0zVfI55iufP8Zi0uLc7WiUYYoEo5FxT3XA71iPA4q01zT-NLQfYIHyjJBKQ/exec";
   </script>
   <!-- ======================================================================= -->
 
@@ -875,14 +875,40 @@
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("DAN_LINK_WEB_APP")) {
         throw new Error("Vui lòng dán link Web App Apps Script vào dòng APPS_SCRIPT_URL ở đầu file HTML!");
       }
-      const res = await fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(Object.assign({ action }, payload || {}))
-      });
-      const data = await res.json();
-      if (data && data.ok === false && data.error) throw new Error(data.error);
-      return data;
+      // v10.2: Tự động thử lại thông minh (tối đa 3 lần với độ trễ ngẫu nhiên) khi có nhiều học viên truy cập đồng thời
+      const backoffMs = [900, 1900, 3200];
+      let lastErr = null;
+      for (let attempt = 0; attempt <= backoffMs.length; attempt++) {
+        try {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(Object.assign({ action }, payload || {}))
+          });
+          if (!res.ok) throw new Error("Máy chủ tạm bận (HTTP " + res.status + ").");
+          const data = await res.json();
+          if (data && data.ok === false && data.error) {
+            const msg = String(data.error);
+            const isTransient = /khóa|lock|bận|cùng lúc|timeout|quá lâu|try again/i.test(msg);
+            if (isTransient && attempt < backoffMs.length) {
+              await new Promise(r => setTimeout(r, backoffMs[attempt] + Math.floor(Math.random() * 500)));
+              continue;
+            }
+            throw new Error(msg);
+          }
+          return data;
+        } catch (err) {
+          lastErr = err;
+          const em = String(err && err.message || err);
+          const isTransient = /khóa|lock|bận|cùng lúc|timeout|quá lâu|network|fetch|HTTP 5|HTTP 429/i.test(em);
+          if (isTransient && attempt < backoffMs.length) {
+            await new Promise(r => setTimeout(r, backoffMs[attempt] + Math.floor(Math.random() * 500)));
+            continue;
+          }
+          throw err;
+        }
+      }
+      throw lastErr || new Error("Không thể kết nối máy chủ. Vui lòng thử lại sau vài giây.");
     }
 
     // Tự động kéo Link & Tên Kênh YouTube của tài khoản ngay khi mở trang trên Google Sites
@@ -984,10 +1010,21 @@
       document.getElementById("lessonMeta").textContent = lesson.chapter || "Bài học tiếng Trung";
       document.getElementById("lessonTitle").textContent = lesson.title;
       const curDay = Math.max(1, Number(lesson.stt) || 1);
+      const maxUnlocked = v103GetMaxUnlockedDay();
       const prevBtn = document.getElementById("btnPrevLesson");
       if (prevBtn) prevBtn.disabled = (curDay <= 1);
+      const nextBtn = document.getElementById("btnNextLesson");
+      if (nextBtn) {
+        const nextLocked = (curDay >= maxUnlocked);
+        nextBtn.innerHTML = nextLocked ? "🔒 Bài tiếp theo (Cần ≥ 80đ)" : "Bài tiếp theo →";
+        nextBtn.style.opacity = nextLocked ? "0.65" : "1";
+        nextBtn.title = nextLocked ? ("Hãy thi đạt ≥ 80/100 điểm Bài Ngày " + maxUnlocked + " để mở khóa Bài Ngày " + (maxUnlocked + 1)) : ("Mở Bài Ngày " + (curDay + 1));
+      }
       const jumpInp = document.getElementById("dayJumpInput");
-      if (jumpInp) jumpInp.value = curDay;
+      if (jumpInp) {
+        jumpInp.value = curDay;
+        jumpInp.max = maxUnlocked;
+      }
       const ytId = extractYtIdFront(lesson.youtubeUrl, lesson.youtubeId);
       const iframeWrap = document.getElementById("ytIframeWrap");
       const iframeEl = document.getElementById("ytIframe");
@@ -1024,18 +1061,32 @@
       });
     }
 
-    async function openLessonForReview(dayNum) {
+    const APP_VERSION = "v10.3";
+    function v103GetMaxUnlockedDay() {
+      if (!currentStudent) return 1;
+      const completed = Math.max(0, Number(currentStudent.completedCount || 0));
+      if (completed <= 0) return 1; // Chưa thi đạt Bài 1 -> tuyệt đối khóa mọi bài sau
+      return Math.max(1, Math.min(2190, Number(currentStudent.currentDay || (completed + 1))));
+    }
+    function v103GuardDayAccess(dayNum) {
       const target = Math.max(1, Math.min(2190, Number(dayNum) || 1));
-      const maxUnlocked = currentStudent ? Math.max(1, Number(currentStudent.currentDay || 1)) : 1;
-      if (currentStudent && target > maxUnlocked) {
-        showToast("🔒 Bài Ngày " + target + " đang khóa! Hãy hoàn thành & thi đạt ≥ 80/100 điểm Bài Ngày " + maxUnlocked + " trước để mở khóa từng bước nhé!");
+      const maxUnlocked = v103GetMaxUnlockedDay();
+      if (target > maxUnlocked) {
+        const msg = "🔒 Bài Ngày " + target + " đang khóa! Hãy hoàn thành & thi đạt ≥ 80/100 điểm Bài Ngày " + maxUnlocked + " trước để mở khóa từng bước nhé!";
+        showToast(msg);
         const jumpInp = document.getElementById("dayJumpInput");
         if (jumpInp && currentLesson) jumpInp.value = currentLesson.stt;
-        return;
+        return false;
       }
+      return true;
+    }
+
+    async function openLessonForReview(dayNum) {
+      const target = Math.max(1, Math.min(2190, Number(dayNum) || 1));
+      if (!v103GuardDayAccess(target)) return;
       showToast("📖 Đang mở Bài Ngày " + target + "...");
       try {
-        const res = await callApi("lesson", { day: target });
+        const res = await callApi("lesson", { day: target, email: currentStudent ? currentStudent.email : "" });
         renderLesson(res.lesson || res);
         switchTab("learn", document.getElementById("tabBtnLearn"));
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1051,16 +1102,25 @@
       const drillTag = completedDrills.size ? (" [Tương tác: " + Array.from(completedDrills).join(", ") + " (" + completedDrills.size + "/5)" + (spkBestScore ? (" · Phát âm: " + spkBestScore + "%") : "") + "]") : "";
       const practiceText = (rawPrac || "Đã hoàn thành thực hành tương tác") + drillTag;
       const subscribed = document.getElementById("subscribedCheck").checked;
+      const submitPayload = { email: currentStudent.email, day: currentLesson.stt, answers, practiceText, subscribed };
+      // v10.2: Lưu dự phòng bài thi cục bộ trước khi gửi — đảm bảo 100% KHÔNG BAO GIỜ MẤT KẾT QUẢ THI nếu rớt mạng
+      try { localStorage.setItem("v102_pending_submit", JSON.stringify(Object.assign({ savedAt: Date.now() }, submitPayload))); } catch (e) {}
       document.getElementById("btnSubmit").disabled = true;
-      document.getElementById("submitResult").innerHTML = "Đang chấm bài và lưu kết quả cho bạn...";
+      document.getElementById("submitResult").innerHTML = "Đang chấm bài và lưu kết quả an toàn cho bạn...";
       try {
-        const res = await callApi("submit", { email: currentStudent.email, day: currentLesson.stt, answers, practiceText, subscribed });
+        const res = await callApi("submit", submitPayload);
+        try { localStorage.removeItem("v102_pending_submit"); } catch (e) {}
         document.getElementById("btnSubmit").disabled = false;
         currentStudent = res.student; myHistory = res.myHistory || myHistory;
         renderHeader(res.motivation);
         let expHtml = res.details.map(d => `<div style="font-size:13px;margin-top:4px;color:#0C4A6E;">${d.isRight ? "✅" : "💡"} ${d.exp}</div>`).join("");
         const isPassed = (res.passed !== false);
         if (isPassed) {
+          const nextBtn = document.getElementById("btnNextLesson");
+          const maxU = v103GetMaxUnlockedDay();
+          if (nextBtn) { nextBtn.innerHTML = "Bài tiếp theo →"; nextBtn.style.opacity = "1"; }
+          const jInp = document.getElementById("dayJumpInput");
+          if (jInp) jInp.max = maxU;
           const refTag = (currentStudent && currentStudent.refCode) ? ("d" + currentLesson.stt + "_" + currentStudent.refCode) : ("day_" + currentLesson.stt);
           const tgBotBtn = `<a href="https://t.me/TuHocTiengTrungTaiLieu_bot?start=${refTag}" target="_blank" rel="noopener" class="btn btn-sm" style="background:#229ED9;border-color:#229ED9;">🤖 Nhận Tài Liệu Bài ${currentLesson.stt} Từ Bot</a>`;
           document.getElementById("submitResult").innerHTML = `<div style="background:#ECFDF5;border:2px solid #10B981;padding:16px;border-radius:14px;"><strong style="color:#DC2626;font-size:16px;">🎉 ĐẠT CHUẨN: ${res.score}/100 (${res.correctCount}/${res.totalQuestions} câu đúng) — Đã mở khóa Bài Ngày ${Number(currentLesson.stt) + 1}!</strong><div style="color:#047857;font-weight:700;margin:6px 0;">${res.praise}</div>${expHtml}<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"><button class="btn btn-sm" onclick="goNextLesson()">🔓 Học Bài Ngày ${Number(currentLesson.stt) + 1} →</button>${tgBotBtn}<a href="${res.savedFileUrl}" target="_blank" class="btn btn-ocean btn-sm">📄 Xem Bài Đã Lưu</a></div></div>`;
@@ -1071,7 +1131,7 @@
         }
       } catch (err) {
         document.getElementById("btnSubmit").disabled = false;
-        document.getElementById("submitResult").innerHTML = `<span style="color:#DC2626;font-weight:700;">Lỗi: ${err.message || err}</span>`;
+        document.getElementById("submitResult").innerHTML = `<div style="background:#FEF2F2;border:2px solid #FCA5A5;padding:12px 14px;border-radius:12px;color:#B91C1C;font-weight:700;">⚠️ ${err.message || err}<div style="font-size:12.5px;color:#7F1D1D;font-weight:600;margin-top:4px;">Bài làm của bạn đã được lưu tạm an toàn trên máy — không bị mất kết quả!</div><button class="btn btn-sm" style="margin-top:8px;" onclick="submitPractice()">🔄 Gửi Lại Bài Thi Ngay</button></div>`;
       }
     }
 
@@ -2310,27 +2370,29 @@
     // Tự động tải trước data/videos.json khi mở trang
     loadGhVideosJson();
 
-    // Ghi đè openLessonForReview để mở bài tức thì (~0.1s) từ GitHub Pages trước, nếu cần thì bổ sung video từ Apps Script
+    // Ghi đè openLessonForReview (v10.3): LUÔN kiểm tra khóa tuần tự trước khi tải nhanh từ GitHub Pages hoặc Apps Script
     openLessonForReview = async function(dayNum) {
-      const fastLesson = await loadGhLessonFast(dayNum);
+      const target = Math.max(1, Math.min(2190, Number(dayNum) || 1));
+      if (!v103GuardDayAccess(target)) return;
+      const fastLesson = await loadGhLessonFast(target);
       if (fastLesson) {
         renderLesson(fastLesson);
         switchTab("learn", document.getElementById("tabBtnLearn"));
         window.scrollTo({ top: 0, behavior: "smooth" });
         // Nếu videos.json chưa có video ngày này, kiểm tra ngầm thêm từ Apps Script (Lich_Dang)
         if (!fastLesson.youtubeId && APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("DAN_LINK_WEB_APP")) {
-          callApi("lesson", { day: dayNum }).then(res => {
+          callApi("lesson", { day: target, email: currentStudent ? currentStudent.email : "" }).then(res => {
             const l = res && (res.lesson || res);
-            if (l && (l.youtubeId || l.youtubeUrl) && currentLesson && Number(currentLesson.stt) === Number(dayNum)) {
+            if (l && (l.youtubeId || l.youtubeUrl) && currentLesson && Number(currentLesson.stt) === Number(target)) {
               renderLesson(Object.assign({}, fastLesson, { youtubeId: l.youtubeId || "", youtubeUrl: l.youtubeUrl || "" }));
             }
           }).catch(() => {});
         }
         return;
       }
-      showToast("📖 Đang mở bài học...");
+      showToast("📖 Đang mở Bài Ngày " + target + "...");
       try {
-        const res = await callApi("lesson", { day: dayNum });
+        const res = await callApi("lesson", { day: target, email: currentStudent ? currentStudent.email : "" });
         renderLesson(res.lesson || res);
         switchTab("learn", document.getElementById("tabBtnLearn"));
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2896,7 +2958,7 @@
       document.body.appendChild(bar);
     }
     bar.innerHTML =
-      '<div style="font-size:15px;font-weight:800;color:#0C4A6E;">🌊 Hệ Sinh Thái Cộng Đồng Tự Học Tiếng Trung Mỗi Ngày</div>' +
+      '<div style="font-size:15px;font-weight:800;color:#0C4A6E;">🌊 Hệ Sinh Thái Cộng Đồng Tự Học Tiếng Trung Mỗi Ngày <span style="background:#DC2626;color:#FFFFFF;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:4px;">' + APP_VERSION + '</span></div>' +
       '<div style="font-size:12.5px;color:#0369A1;margin-top:3px;">Theo dõi đầy đủ các kênh chính thức &amp; mời bạn bè cùng học để nhận thêm điểm thưởng XP!</div>' +
       '<div class="v10-brand-grid">' +
       items.map(it =>
