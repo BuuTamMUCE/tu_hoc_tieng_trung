@@ -2033,6 +2033,99 @@
       _origStartVoiceTyping();
     };
 
+  
+    // =========================================================================
+    // V9.5: TẢI TỨC THÌ TỪ GITHUB PAGES (data/videos.json + data/year1..6.json)
+    // =========================================================================
+    let ghVideosData = null;
+    const ghYearCache = {};
+
+    async function loadGhVideosJson() {
+      if (ghVideosData) return ghVideosData;
+      try {
+        const res = await fetch("data/videos.json?v=" + Math.floor(Date.now() / 300000));
+        if (res.ok) {
+          ghVideosData = await res.json();
+          if (ghVideosData.channelUrl && ghVideosData.channelName && !ghVideosData.channelUrl.endsWith("youtube.com/")) {
+            applyChannelInfo(ghVideosData.channelUrl, ghVideosData.channelName);
+          }
+          return ghVideosData;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function loadGhLessonFast(dayNum) {
+      const d = Math.max(1, Math.min(2190, Number(dayNum) || 1));
+      const yr = Math.ceil(d / 365);
+      try {
+        if (!ghYearCache[yr]) {
+          const res = await fetch("data/year" + yr + ".json");
+          if (res.ok) {
+            const j = await res.json();
+            ghYearCache[yr] = j.days || [];
+          }
+        }
+        const days = ghYearCache[yr];
+        if (Array.isArray(days) && days.length) {
+          const found = days.find(x => Number(x.stt) === d);
+          if (found) {
+            const vData = await loadGhVideosJson();
+            const vEntry = vData && vData.videos ? vData.videos[String(d)] : null;
+            return Object.assign({}, found, {
+              youtubeId: vEntry ? vEntry.id : (found.youtubeId || ""),
+              youtubeUrl: vEntry ? vEntry.url : (found.youtubeUrl || ""),
+              channelUrl: (vData && vData.channelUrl) || CHANNEL_URL,
+              channelName: (vData && vData.channelName) || ""
+            });
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    // Tự động tải trước data/videos.json khi mở trang
+    loadGhVideosJson();
+
+    // Ghi đè openLessonForReview để mở bài tức thì (~0.1s) từ GitHub Pages trước, nếu cần thì bổ sung video từ Apps Script
+    openLessonForReview = async function(dayNum) {
+      const fastLesson = await loadGhLessonFast(dayNum);
+      if (fastLesson) {
+        renderLesson(fastLesson);
+        switchTab("learn", document.getElementById("tabBtnLearn"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        // Nếu videos.json chưa có video ngày này, kiểm tra ngầm thêm từ Apps Script (Lich_Dang)
+        if (!fastLesson.youtubeId && APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("DAN_LINK_WEB_APP")) {
+          callApi("lesson", { day: dayNum }).then(res => {
+            const l = res && (res.lesson || res);
+            if (l && (l.youtubeId || l.youtubeUrl) && currentLesson && Number(currentLesson.stt) === Number(dayNum)) {
+              renderLesson(Object.assign({}, fastLesson, { youtubeId: l.youtubeId || "", youtubeUrl: l.youtubeUrl || "" }));
+            }
+          }).catch(() => {});
+        }
+        return;
+      }
+      showToast("📖 Đang mở bài học...");
+      try {
+        const res = await callApi("lesson", { day: dayNum });
+        renderLesson(res.lesson || res);
+        switchTab("learn", document.getElementById("tabBtnLearn"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) { showToast("Lỗi tải bài: " + (err.message || err)); }
+    };
+
+    // Ghi đè renderLesson để luôn ưu tiên ghép thêm link video từ data/videos.json trên GitHub nếu có
+    const _v94RenderLesson = renderLesson;
+    renderLesson = function(lesson) {
+      if (lesson && ghVideosData && ghVideosData.videos) {
+        const vEntry = ghVideosData.videos[String(lesson.stt)];
+        if (vEntry && !lesson.youtubeId && !lesson.youtubeUrl) {
+          lesson = Object.assign({}, lesson, { youtubeId: vEntry.id, youtubeUrl: vEntry.url });
+        }
+      }
+      _v94RenderLesson(lesson);
+    };
+
   </script>
 </body>
 </html>
