@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <title>Tự Học Tiếng Trung Mỗi Ngày — Góc Học Tập Của Bạn</title>
 
   <!-- ======================================================================= -->
   <!-- 👉 BƯỚC DUY NHẤT KHI NHÚNG GOOGLE SITES: DÁN LINK APPS SCRIPT VÀO ĐÂY   -->
   <!-- ======================================================================= -->
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAITanjRP0zVfI55iufP8Zi0uLc7WiUYYoEo5FxT3XA71iPA4q01zT-NLQfYIHyjJBKQ/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-gnZ5ndj6Vob0EDd_MDNrhEWIYhgSWv65J7ex5nnu310gK2r8u6RxtSzQq3OKaD96ng/exec";
   </script>
   <!-- ======================================================================= -->
 
@@ -792,32 +795,48 @@
     </div>
   </div>
 
-  <!-- MODAL v10: POPUP CHÚC MỪNG HOÀN THÀNH BÀI HỌC -->
+  <!-- MODAL v11.1: POPUP CHÚC MỪNG HOÀN THÀNH BÀI HỌC (TƯƠNG PHẢN CAO · CĂN GIỮA · LOGO YOUTUBE) -->
   <div id="v10CelebrationModal" class="v10-modal hidden">
-    <div class="v10-modal-box v10-celeb-box">
-      <button type="button" class="v10-modal-close" onclick="v10CloseModal('v10CelebrationModal')">✕</button>
-      <div class="v10-confetti-strip">🎉 ✨ 🏆 🎊 ⭐ 🎉</div>
-      <img id="v10CelebAvatar" src="assets/logos/youtube.png" alt="Avatar" class="v10-avatar-xl" style="margin:6px auto;display:block;">
-      <div class="v10-badge-gold" id="v10CelebRank" style="margin-top:8px;">🏆 Hạng Học Viên</div>
-      <h2 id="v10CelebTitle" style="color:#DC2626;margin:8px 0 4px;">Chúc mừng bạn đã hoàn thành buổi học!</h2>
-      <p id="v10CelebSub" style="color:#0369A1;font-size:14px;margin:0 0 12px;"></p>
-      <div id="v10CelebStats" class="v10-celeb-stats"></div>
-      <div id="v10CelebMailNote" style="background:#ECFDF5;border:1px solid #A7F3D0;color:#047857;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;margin:10px 0;">
-        📧 Đã tự động gửi Thư Chúc Mừng &amp; Phiếu Tài Liệu về Gmail của bạn!
+    <div class="v10-modal-box v10-celeb-box v111-pro-modal">
+      <button type="button" class="v10-modal-close v111-modal-close" onclick="v10CloseModal('v10CelebrationModal')" aria-label="Đóng">✕</button>
+      <div class="v111-modal-hero">
+        <div class="v111-yt-brand-pill">
+          <img src="assets/logos/youtube.png" alt="Logo Kênh YouTube" class="v111-yt-mini-logo">
+          <span class="v111-modal-brand-name">Tự Học Tiếng Trung Mỗi Ngày</span>
+        </div>
+        <div class="v10-confetti-strip" style="margin:6px 0 10px;">🎉 ✨ 🏆 🎊 ⭐ 🎉</div>
+        <img id="v10CelebAvatar" src="assets/logos/youtube.png" alt="Avatar" class="v10-avatar-xl v111-hero-avatar">
+        <div class="v111-rank-pill" id="v10CelebRank">🏆 Hạng Học Viên</div>
+        <h2 id="v10CelebTitle" class="v111-hero-title">Chúc mừng bạn đã hoàn thành buổi học!</h2>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
-        <button type="button" class="btn btn-sm" onclick="v10CloseModal('v10CelebrationModal');switchTab('community', document.getElementById('tabBtnCommunity'));">💖 Xem Bài Vinh Danh</button>
-        <button type="button" class="btn btn-ocean btn-sm" onclick="v10CopyRefLink()">🎁 Copy Link Mời Bạn</button>
-        <button type="button" class="nav-pill-btn" onclick="v10CloseModal('v10CelebrationModal');goNextLesson();">➡️ Học Bài Tiếp</button>
+      <div class="v111-modal-body">
+        <p id="v10CelebSub" class="v111-celeb-sub"></p>
+        <div id="v10CelebStats" class="v10-celeb-stats v111-stats-grid"></div>
+        <div id="v10CelebMailNote" class="v111-mail-note">
+          📧 Đã tự động gửi Thư Chúc Mừng &amp; Phiếu Tài Liệu về Gmail của bạn!
+        </div>
+        <div class="v111-modal-actions">
+          <button type="button" class="btn btn-sm" onclick="v10CloseModal('v10CelebrationModal');switchTab('community', document.getElementById('tabBtnCommunity'));">💖 Xem Bài Vinh Danh</button>
+          <button type="button" class="btn btn-ocean btn-sm" onclick="v10CopyRefLink()">🎁 Copy Link Mời Bạn</button>
+          <button type="button" class="nav-pill-btn" onclick="v10CloseModal('v10CelebrationModal');goNextLesson();">➡️ Học Bài Tiếp</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL v10: XEM HỒ SƠ HỌC TẬP CỦA THÀNH VIÊN KHÁC -->
+  <!-- MODAL v11.1: XEM HỒ SƠ HỌC TẬP CỦA THÀNH VIÊN KHÁC (TƯƠNG PHẢN CAO · CĂN GIỮA · LOGO YOUTUBE) -->
   <div id="v10PeerModal" class="v10-modal hidden">
-    <div class="v10-modal-box">
-      <button type="button" class="v10-modal-close" onclick="v10CloseModal('v10PeerModal')">✕</button>
-      <div id="v10PeerContent" style="text-align:center;">Đang tải hồ sơ học viên...</div>
+    <div class="v10-modal-box v111-pro-modal">
+      <button type="button" class="v10-modal-close v111-modal-close" onclick="v10CloseModal('v10PeerModal')" aria-label="Đóng">✕</button>
+      <div class="v111-modal-hero v111-peer-hero">
+        <div class="v111-yt-brand-pill">
+          <img src="assets/logos/youtube.png" alt="Logo Kênh YouTube" class="v111-yt-mini-logo">
+          <span class="v111-modal-brand-name">Hồ Sơ Học Viên Cộng Đồng</span>
+        </div>
+      </div>
+      <div class="v111-modal-body">
+        <div id="v10PeerContent" style="text-align:center;">Đang tải hồ sơ học viên...</div>
+      </div>
     </div>
   </div>
 
@@ -918,7 +937,7 @@
       try {
         const res = await fetch(APPS_SCRIPT_URL + "?action=config");
         const cfg = await res.json();
-        if (cfg && cfg.ok) applyChannelInfo(cfg.channelUrl, cfg.channelName);
+        if (cfg && cfg.ok) { applyChannelInfo(cfg.channelUrl, cfg.channelName); if (cfg.branding) v11ApplyDynamicBranding(cfg.branding); }
       } catch (e) {}
     })();
 
@@ -978,7 +997,7 @@
         document.getElementById("authMsg").textContent = "";
         currentStudent = res.student;
         myHistory = res.myHistory || [];
-        if (res.channelUrl) applyChannelInfo(res.channelUrl, res.channelName);
+        if (res.channelUrl) applyChannelInfo(res.channelUrl, res.channelName); if (res.branding) v11ApplyDynamicBranding(res.branding);
         document.getElementById("auth-card").classList.add("hidden");
         document.getElementById("student-app").classList.remove("hidden");
         renderHeader(res.motivation);
@@ -1061,7 +1080,7 @@
       });
     }
 
-    const APP_VERSION = "v10.3";
+    const APP_VERSION = "v11.1";
     function v103GetMaxUnlockedDay() {
       if (!currentStudent) return 1;
       const completed = Math.max(0, Number(currentStudent.completedCount || 0));
@@ -2601,6 +2620,24 @@
     .v10-profile-grid { grid-template-columns: 1fr; }
     .v10-podium { grid-template-columns: 1fr; }
   }
+
+  /* v11.1: POPUP CHUYÊN NGHIỆP TƯƠNG PHẢN CAO · CĂN GIỮA · FONT TIẾNG VIỆT CHUẨN */
+  .v10-modal { background: rgba(15, 23, 42, 0.72) !important; backdrop-filter: blur(4px); }
+  .v111-pro-modal { padding: 0 !important; overflow: hidden !important; border: 3px solid var(--v11-accent, #F5C542) !important; border-radius: 24px !important; background: #FFFFFF !important; text-align: center !important; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45) !important; }
+  .v111-modal-close { top: 12px !important; right: 12px !important; background: rgba(15, 23, 42, 0.65) !important; color: #FFFFFF !important; border: 1.5px solid rgba(255,255,255,0.45) !important; z-index: 5; }
+  .v111-modal-close:hover { background: #0F172A !important; }
+  .v111-modal-hero { background: linear-gradient(135deg, var(--v11-primary, #DC2626) 0%, #991B1B 100%); color: #FFFFFF; padding: 22px 20px 20px; text-align: center; }
+  .v111-peer-hero { padding: 16px 20px; }
+  .v111-yt-brand-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #0F172A; color: #FFFFFF; border: 1.5px solid var(--v11-accent, #F5C542); padding: 5px 14px 5px 6px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.3px; }
+  .v111-yt-mini-logo { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: #FFFFFF; border: 1.5px solid #FFFFFF; }
+  .v111-hero-avatar { margin: 8px auto !important; display: block !important; border: 4px solid var(--v11-accent, #F5C542) !important; background: #FFFFFF !important; box-shadow: 0 8px 24px rgba(0,0,0,0.28) !important; }
+  .v111-rank-pill { display: inline-block; background: #0F172A; color: var(--v11-accent, #F5C542); border: 1.5px solid var(--v11-accent, #F5C542); font-size: 12.5px; font-weight: 800; padding: 5px 16px; border-radius: 999px; margin-top: 6px; }
+  .v111-hero-title { color: #FFFFFF !important; margin: 10px 0 2px !important; font-size: 20px !important; font-weight: 800 !important; line-height: 1.35 !important; text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+  .v111-modal-body { padding: 20px 20px 22px; background: #FFFFFF; color: #0F172A; text-align: center; }
+  .v111-celeb-sub { color: #0F172A !important; font-size: 14.5px !important; font-weight: 700 !important; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 10px 14px; margin: 0 0 14px !important; line-height: 1.5; }
+  .v111-stats-grid { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 14px; padding: 12px; margin-bottom: 14px; color: #0F172A; font-weight: 800; }
+  .v111-mail-note { background: #ECFDF5; border: 2px solid #10B981; color: #065F46; font-size: 13px; font-weight: 800; padding: 10px 14px; border-radius: 12px; margin: 12px 0; text-align: center; line-height: 1.5; }
+  .v111-modal-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
 </style>
 
 <script id="v10GamificationSocialScript">
@@ -3021,5 +3058,87 @@
 })();
 </script>
 
+
+  <!-- ======================================================================= -->
+  <!-- v11.0: WHITE-LABEL & DYNAMIC THEME ENGINE (ĐỔI TÊN & MÀU TỪ GOOGLE SHEET) -->
+  <!-- ======================================================================= -->
+  <script>
+    function v11ApplyDynamicBranding(b) {
+      if (!b || typeof b !== "object") return;
+      try { localStorage.setItem("v11_cached_branding", JSON.stringify(b)); } catch (e) {}
+
+      var primary = /^#[0-9A-Fa-f]{6}$/.test(b.primaryColor || "") ? b.primaryColor : "#DC2626";
+      var secondary = /^#[0-9A-Fa-f]{6}$/.test(b.secondaryColor || "") ? b.secondaryColor : "#0284C7";
+      var accent = /^#[0-9A-Fa-f]{6}$/.test(b.accentColor || "") ? b.accentColor : "#F5C542";
+      var bg = /^#[0-9A-Fa-f]{6}$/.test(b.bgColor || "") ? b.bgColor : "#FFFFFF";
+      var text = /^#[0-9A-Fa-f]{6}$/.test(b.textColor || "") ? b.textColor : "#0C4A6E";
+      var appName = (b.appName || "").trim();
+      var appIcon = (b.appIcon || "").trim();
+      var appSubtitle = (b.appSubtitle || "").trim();
+
+      var styleEl = document.getElementById("v11DynamicTheme");
+      if (!styleEl) {
+        styleEl = document.createElement("style");
+        styleEl.id = "v11DynamicTheme";
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent =
+        ":root { --v11-primary: " + primary + "; --v11-secondary: " + secondary + "; --v11-accent: " + accent + "; --v11-bg: " + bg + "; --v11-text: " + text + "; }\n" +
+        "body { background: " + bg + " !important; color: " + text + " !important; }\n" +
+        ".brand-title { color: " + text + " !important; }\n" +
+        ".brand-title span { color: " + primary + " !important; }\n" +
+        ".sub-pill { color: " + primary + " !important; border-color: " + primary + " !important; }\n" +
+        ".tab-btn.active, .btn, .badge-red, .cheer-rank { background: " + primary + " !important; border-color: " + primary + " !important; color: #FFFFFF !important; }\n" +
+        ".cheer-banner { border-left-color: " + primary + " !important; }\n" +
+        ".tab-btn:not(.active), .nav-pill-btn { color: " + secondary + " !important; border-color: " + secondary + "44 !important; }\n" +
+        ".topbar { border-bottom-color: " + secondary + "44 !important; }\n" +
+        ".v10-badge-gold { border-color: " + accent + " !important; }\n" +
+        ".v10-xp-pill { border-color: " + accent + " !important; }\n";
+
+      if (appName) {
+        document.title = appName + (appSubtitle ? " — " + appSubtitle : "");
+        var bt = document.querySelector(".brand-title");
+        if (bt) {
+          var words = appName.split(/\s+/);
+          var lastTwo = words.length > 2 ? words.slice(-2).join(" ") : "";
+          var firstPart = words.length > 2 ? words.slice(0, -2).join(" ") : appName;
+          bt.innerHTML = (appIcon ? appIcon + " " : "") + firstPart + (lastTwo ? " <span>" + lastTwo + "</span>" : "");
+        }
+        var loginH2 = document.querySelector("#loginView h2");
+        if (loginH2) {
+          loginH2.textContent = "Chào Mừng Bạn Đến Với " + appName + "!";
+          loginH2.style.color = primary;
+        }
+        document.querySelectorAll(".v111-modal-brand-name").forEach(function(el){ if (el.textContent.indexOf("Hồ Sơ") === -1) el.textContent = appName; });
+        var ecoTitle = document.querySelector("#v10BrandEcosystemFooter div[style*='font-weight:800']");
+        if (ecoTitle) {
+          ecoTitle.innerHTML = (appIcon || "🌊") + " Hệ Sinh Thái Cộng Đồng " + appName +
+            ' <span style="background:' + primary + ';color:#FFFFFF;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:4px;">' + APP_VERSION + '</span>';
+        }
+      }
+      if (b.totalDays && Number(b.totalDays) > 0) {
+        var totalBadge = document.querySelector("#tabLeaderboard .v10-badge-gold");
+        if (totalBadge) {
+          totalBadge.textContent = "🏆 ĐẤU TRƯỜNG THÀNH TÍCH · " + Number(b.totalDays).toLocaleString("vi-VN") + " NGÀY";
+        }
+      }
+    }
+
+    (function v11BootCachedTheme() {
+      try {
+        var raw = localStorage.getItem("v11_cached_branding");
+        if (raw) {
+          var cached = JSON.parse(raw);
+          if (cached && cached.primaryColor) {
+            if (document.readyState === "loading") {
+              document.addEventListener("DOMContentLoaded", function() { v11ApplyDynamicBranding(cached); });
+            } else {
+              v11ApplyDynamicBranding(cached);
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
