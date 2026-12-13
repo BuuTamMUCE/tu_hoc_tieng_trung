@@ -9,7 +9,7 @@
   <!-- 👉 BƯỚC DUY NHẤT KHI NHÚNG GOOGLE SITES: DÁN LINK APPS SCRIPT VÀO ĐÂY   -->
   <!-- ======================================================================= -->
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFgmsH7YCh5aXFuEh5vNvlwwszihM-uVxbJ8bpXFVeysulLVBaUTNH8-fPWVEcO6s3gA/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHJAANquA292hdut2HkCvf62kcL9tNduvHe_QEI_k-j5_r23Y0i5g-P6GW2KFf-xSfKg/exec";
   </script>
   <!-- ======================================================================= -->
 
@@ -327,6 +327,42 @@
     .tone-key:hover { background: #0284C7; color: #FFFFFF; }
 
   </style>
+
+<style id="v98CenteredEditorialPolish">
+  /* Căn giữa toàn diện & chuẩn thẩm mỹ giáo dục cho giao diện học viên v9.8 */
+  body { text-align: center; }
+  .wrap, .container, .card, .lesson-card, .box, .section, .hero, .welcome-card,
+  .v96-comm-bar, .drill-box, .studio-box, .ime-box, .quiz-box, .result-box {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .topbar, .header, .nav-tabs, .day-nav, .btn-row, .actions-row, .v96-comm-btns,
+  .pill-list, .vocab-pills, .tone-bar, .action-grid, .stats-row, .card-actions {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  h1, h2, h3, h4, .lesson-title, .card-title, .sec-title, .v96-comm-title {
+    text-align: center !important;
+  }
+  .video-wrap, iframe {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* Giữ ô nhập liệu & đáp án trắc nghiệm gọn đẹp, dễ đọc khi căn giữa khung */
+  .quiz-opt, .opt-label, label.opt {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  input[type="text"], input[type="email"], input[type="number"], textarea {
+    text-align: center !important;
+  }
+  .v96-comm-bar {
+    padding: 16px 18px !important;
+    border-radius: 16px !important;
+  }
+</style>
+
 </head>
 <body>
   <div class="topbar">
@@ -357,17 +393,29 @@
 
     <div id="student-app" class="hidden">
       <div class="cheer-banner">
-        <div>
-          <span class="cheer-rank" id="stRank">🏅 Người Khởi Hành Nhiệt Huyết</span>
-          <strong id="stName" style="font-size:18px;color:#0C4A6E;margin-left:8px;"></strong>
-          <div class="cheer-msg" id="stCheerMsg">Mỗi ngày một bước nhỏ đều đặn, tiếng Trung sẽ dần trở thành phản xạ tự nhiên của bạn!</div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <img id="stHeaderAvatar" src="assets/logos/youtube.png" alt="Avatar học viên" class="v10-avatar-lg" onclick="switchTab('profile', document.getElementById('tabBtnProfile'))" title="Bấm để chỉnh sửa hồ sơ & ảnh đại diện">
+          <div style="text-align:left;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="cheer-rank" id="stRank">🌱 Tân Binh HSK</span>
+              <span class="v10-xp-pill" id="stXpPill">⚡ 0 XP · 🔥 0 ngày</span>
+            </div>
+            <strong id="stName" style="font-size:18px;color:#0C4A6E;display:block;margin-top:4px;"></strong>
+            <div class="cheer-msg" id="stCheerMsg">Mỗi ngày một bước nhỏ đều đặn, tiếng Trung sẽ dần trở thành phản xạ tự nhiên của bạn!</div>
+          </div>
         </div>
-        <a id="stDriveLink" class="btn btn-ocean btn-sm" href="#" target="_blank">📁 Hồ Sơ Học Tập Của Tôi</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <button type="button" class="btn btn-sm" style="background:#F59E0B;border-color:#F59E0B;" onclick="switchTab('profile', document.getElementById('tabBtnProfile'))">🎁 Mời Bạn (+50 XP)</button>
+          <a id="stDriveLink" class="btn btn-ocean btn-sm" href="#" target="_blank">📁 Kho Bài Drive</a>
+        </div>
       </div>
 
       <div class="tabs">
         <button class="tab-btn active" id="tabBtnLearn" onclick="switchTab('learn', this)">📖 Bài Học Hôm Nay</button>
-        <button class="tab-btn" id="tabBtnReview" onclick="switchTab('review', this)">🌱 Ôn Luyện & Kết Quả Của Tôi</button>
+        <button class="tab-btn" id="tabBtnLeaderboard" onclick="switchTab('leaderboard', this)">🏆 Đua Thành Tích</button>
+        <button class="tab-btn" id="tabBtnCommunity" onclick="switchTab('community', this)">💬 Cộng Đồng Cổ Vũ</button>
+        <button class="tab-btn" id="tabBtnProfile" onclick="switchTab('profile', this)">👤 Hồ Sơ &amp; Mời Bạn</button>
+        <button class="tab-btn" id="tabBtnReview" onclick="switchTab('review', this)">🌱 Ôn Luyện</button>
       </div>
 
       <div id="tab-learn">
@@ -659,8 +707,153 @@
           <div id="myHistoryList"></div>
         </div>
       </div>
+
+      <!-- TAB v10: ĐUA THÀNH TÍCH & BẢNG XẾP HẠNG GAMIFICATION -->
+      <div id="tab-leaderboard" class="hidden">
+        <div class="card">
+          <div style="text-align:center;margin-bottom:16px;">
+            <span class="v10-badge-gold">🏆 ĐẤU TRƯỜNG THÀNH TÍCH · 2.190 NGÀY</span>
+            <h2 style="color:#0C4A6E;margin:8px 0 6px;">Bảng Xếp Hạng Học Viên Xuất Sắc</h2>
+            <p style="font-size:13.5px;color:#0369A1;margin:0;">Hoàn thành bài học (+100–200 XP), giữ chuỗi ngày học, cổ vũ bạn bè (+5 XP) &amp; mời bạn cùng học (+50 XP/bạn) để thăng hạng!</p>
+          </div>
+          <div id="v10MyRankSummary" class="v10-rank-card"></div>
+          <div id="v10Podium" class="v10-podium"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;flex-wrap:wrap;gap:8px;">
+            <strong style="color:#0C4A6E;">📊 Bảng Xếp Hạng Toàn Cộng Đồng</strong>
+            <button type="button" class="nav-pill-btn" onclick="v10LoadLeaderboard(true)">🔄 Làm mới bảng xếp hạng</button>
+          </div>
+          <div id="v10LeaderboardList" class="v10-lb-list">Đang tải bảng xếp hạng...</div>
+        </div>
+      </div>
+
+      <!-- TAB v10: CỘNG ĐỒNG CỔ VŨ (THẢ TIM · LIKE · BÌNH LUẬN CHÚC MỪNG · XEM HỒ SƠ) -->
+      <div id="tab-community" class="hidden">
+        <div class="card">
+          <div style="text-align:center;margin-bottom:16px;">
+            <span class="v10-badge-gold">💖 MẠNG XÃ HỘI CỔ VŨ TỰ HỌC</span>
+            <h2 style="color:#0C4A6E;margin:8px 0 6px;">Bảng Vinh Danh &amp; Truyền Động Lực Mỗi Ngày</h2>
+            <p style="font-size:13.5px;color:#0369A1;margin:0;">Bấm vào ảnh đại diện để xem hồ sơ bạn học, thả tim ❤️, like 👍 và gửi lời chúc mừng (+5 XP) để không ai bỏ cuộc giữa chừng!</p>
+            <div style="margin-top:10px;">
+              <button type="button" class="nav-pill-btn" onclick="v10LoadCommunityFeed(true)">🔄 Cập nhật tin vinh danh mới nhất</button>
+            </div>
+          </div>
+          <div id="v10FeedList" class="v10-feed-list">Đang tải bảng tin cộng đồng...</div>
+        </div>
+      </div>
+
+      <!-- TAB v10: HỒ SƠ CÁ NHÂN · TẢI AVATAR · LINK MỜI BẠN BÈ ?ref=XXXXXXX -->
+      <div id="tab-profile" class="hidden">
+        <div class="card">
+          <div style="text-align:center;margin-bottom:16px;">
+            <span class="v10-badge-gold">👤 HỒ SƠ HỌC VIÊN &amp; ĐẠI SỨ KẾT NỐI</span>
+            <h2 style="color:#0C4A6E;margin:8px 0 4px;">Trang Cá Nhân &amp; Link Mời Bạn Bè</h2>
+          </div>
+
+          <div class="v10-ref-box">
+            <div style="font-size:15px;font-weight:800;color:#DC2626;margin-bottom:6px;">🎁 Link Mời Bạn Bè Riêng Của Bạn (+50 XP mỗi bạn tham gia)</div>
+            <p style="font-size:13px;color:#0369A1;margin:0 0 10px;">Mỗi khi bạn bè bấm vào link riêng của bạn để đăng ký học, bạn nhận ngay <strong>+50 XP</strong> đua hạng và người được mời cũng nhận quà chào mừng <strong>+30 XP</strong>!</p>
+            <div class="v10-ref-row">
+              <input id="v10RefLinkInput" type="text" readonly value="" class="v10-ref-input">
+              <button type="button" class="btn btn-sm" onclick="v10CopyRefLink()">📋 Sao Chép Link</button>
+            </div>
+            <div class="v10-share-btns">
+              <button type="button" class="nav-pill-btn" onclick="v10ShareRef('zalo')">💬 Mời qua Zalo</button>
+              <button type="button" class="nav-pill-btn" onclick="v10ShareRef('facebook')">👥 Chia sẻ Facebook</button>
+              <button type="button" class="nav-pill-btn" onclick="v10ShareRef('telegram')">✈️ Gửi qua Telegram</button>
+              <span class="v10-inv-count" id="v10InvitedCountBadge">🤝 Đã mời: 0 bạn</span>
+            </div>
+          </div>
+
+          <div class="v10-profile-grid">
+            <div class="v10-avatar-editor">
+              <img id="v10ProfileAvatarPreview" src="assets/logos/youtube.png" alt="Avatar" class="v10-avatar-xl">
+              <div style="font-size:12px;color:#0369A1;margin:8px 0;">Chưa tải ảnh sẽ tự dùng <strong>Logo Kênh YouTube</strong></div>
+              <label class="btn btn-ocean btn-sm" style="cursor:pointer;display:inline-block;">
+                📸 Chọn Ảnh Avatar Mới
+                <input type="file" id="v10AvatarFileInput" accept="image/*" style="display:none;" onchange="v10HandleAvatarFile(this)">
+              </label>
+              <button type="button" class="nav-pill-btn" style="margin-top:8px;" onclick="v10ResetAvatarToYoutube()">🔄 Dùng Logo YouTube</button>
+            </div>
+
+            <div class="v10-profile-form">
+              <label class="v10-lbl">Họ và Tên hiển thị</label>
+              <input id="v10ProfName" type="text" class="v10-input" placeholder="Nhập họ tên của bạn">
+              <label class="v10-lbl">Số điện thoại liên hệ (Tùy chọn — để bạn học/giảng viên kết nối)</label>
+              <input id="v10ProfPhone" type="tel" class="v10-input" placeholder="VD: 09xx xxx xxx (có thể để trống)">
+              <label class="v10-lbl">Mục tiêu học tập / Lời giới thiệu ngắn</label>
+              <textarea id="v10ProfBio" rows="3" class="v10-input" placeholder="VD: Mục tiêu giao tiếp tiếng Trung tự tin sau 6 tháng!"></textarea>
+              <div id="v10ProfBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;"></div>
+              <button type="button" class="btn" id="v10BtnSaveProfile" onclick="v10SaveProfile()">💾 Lưu Hồ Sơ Cá Nhân</button>
+              <div id="v10ProfStatus" style="margin-top:8px;font-size:13px;font-weight:700;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+
+  <!-- MODAL v10: POPUP CHÚC MỪNG HOÀN THÀNH BÀI HỌC -->
+  <div id="v10CelebrationModal" class="v10-modal hidden">
+    <div class="v10-modal-box v10-celeb-box">
+      <button type="button" class="v10-modal-close" onclick="v10CloseModal('v10CelebrationModal')">✕</button>
+      <div class="v10-confetti-strip">🎉 ✨ 🏆 🎊 ⭐ 🎉</div>
+      <img id="v10CelebAvatar" src="assets/logos/youtube.png" alt="Avatar" class="v10-avatar-xl" style="margin:6px auto;display:block;">
+      <div class="v10-badge-gold" id="v10CelebRank" style="margin-top:8px;">🏆 Hạng Học Viên</div>
+      <h2 id="v10CelebTitle" style="color:#DC2626;margin:8px 0 4px;">Chúc mừng bạn đã hoàn thành buổi học!</h2>
+      <p id="v10CelebSub" style="color:#0369A1;font-size:14px;margin:0 0 12px;"></p>
+      <div id="v10CelebStats" class="v10-celeb-stats"></div>
+      <div id="v10CelebMailNote" style="background:#ECFDF5;border:1px solid #A7F3D0;color:#047857;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;margin:10px 0;">
+        📧 Đã tự động gửi Thư Chúc Mừng &amp; Phiếu Tài Liệu về Gmail của bạn!
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
+        <button type="button" class="btn btn-sm" onclick="v10CloseModal('v10CelebrationModal');switchTab('community', document.getElementById('tabBtnCommunity'));">💖 Xem Bài Vinh Danh</button>
+        <button type="button" class="btn btn-ocean btn-sm" onclick="v10CopyRefLink()">🎁 Copy Link Mời Bạn</button>
+        <button type="button" class="nav-pill-btn" onclick="v10CloseModal('v10CelebrationModal');goNextLesson();">➡️ Học Bài Tiếp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL v10: XEM HỒ SƠ HỌC TẬP CỦA THÀNH VIÊN KHÁC -->
+  <div id="v10PeerModal" class="v10-modal hidden">
+    <div class="v10-modal-box">
+      <button type="button" class="v10-modal-close" onclick="v10CloseModal('v10PeerModal')">✕</button>
+      <div id="v10PeerContent" style="text-align:center;">Đang tải hồ sơ học viên...</div>
+    </div>
+  </div>
+
+  <!-- FLOATING WIDGET v10: CHATBOT TRỢ GIẢNG AI & TELEGRAM NGAY TRÊN WEBAPP -->
+  <button type="button" id="v10ChatFab" class="v10-chat-fab" onclick="v10ToggleChatbot()" title="Hỏi Trợ Giảng AI & Bot Telegram">
+    <img src="assets/logos/telegram-bot.png" alt="Bot Trợ Giảng">
+    <span class="v10-chat-dot"></span>
+  </button>
+  <div id="v10ChatPanel" class="v10-chat-panel hidden">
+    <div class="v10-chat-head">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <img src="assets/logos/telegram-bot.png" alt="Bot" style="width:36px;height:36px;border-radius:50%;border:2px solid #FDE68A;">
+        <div>
+          <div style="font-weight:800;font-size:14px;color:#FFFFFF;">Trợ Giảng AI &amp; Bot Telegram</div>
+          <div style="font-size:11px;color:#E0F2FE;">Giải đáp tức thì 24/7 chuẩn HSK 3.0</div>
+        </div>
+      </div>
+      <button type="button" onclick="v10ToggleChatbot()" style="background:transparent;border:none;color:#FFFFFF;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div id="v10ChatMessages" class="v10-chat-msgs">
+      <div class="v10-msg bot">👋 Xin chào! Mình là <strong>Trợ Giảng AI Tiếng Trung</strong> tích hợp đồng bộ với Bot Telegram. Bạn có thể hỏi bất kỳ từ vựng, ngữ pháp, cách phát âm hoặc gõ <code>bài 1</code>, <code>bài 2</code>... ngay tại đây nhé!</div>
+    </div>
+    <div class="v10-chat-quick">
+      <button type="button" onclick="v10QuickAsk('Bài hôm nay có từ vựng và mẫu câu gì quan trọng?')">📚 Hỏi bài này</button>
+      <button type="button" onclick="v10QuickAsk('Hướng dẫn cách phân biệt 4 thanh điệu tiếng Trung dễ nhớ')">🎵 4 thanh điệu</button>
+      <button type="button" onclick="v10QuickAsk('Làm sao bật micro luyện nói trên WebApp?')">🎙️ Bật Micro</button>
+    </div>
+    <div class="v10-chat-input-row">
+      <input id="v10ChatInput" type="text" placeholder="Nhập câu hỏi tiếng Trung..." onkeydown="if(event.key==='Enter') v10SendChatMessage()">
+      <button type="button" id="v10ChatSendBtn" onclick="v10SendChatMessage()">Gửi</button>
+    </div>
+    <div class="v10-chat-foot">
+      <a id="v10ChatTgBotLink" href="https://t.me/TuHocTiengTrungTaiLieu_bot" target="_blank" rel="noopener">✈️ Mở Bot Telegram Nhận Tài Liệu Riêng</a>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
@@ -711,10 +904,16 @@
     function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); }
     function triggerBellFromTop() { document.getElementById("subscribedCheck").checked = true; showToast("🔔 Cảm ơn bạn đã Đăng Ký & Bật Chuông kênh!"); }
     function switchTab(tab, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active");
-      document.getElementById("tab-learn").classList.toggle("hidden", tab !== "learn");
-      document.getElementById("tab-review").classList.toggle("hidden", tab !== "review");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ["learn", "leaderboard", "community", "profile", "review"].forEach(t => {
+        const el = document.getElementById("tab-" + t);
+        if (el) el.classList.toggle("hidden", tab !== t);
+      });
       if (tab === "review") renderMyReviewPanel();
+      if (tab === "leaderboard" && typeof v10LoadLeaderboard === "function") v10LoadLeaderboard(false);
+      if (tab === "community" && typeof v10LoadCommunityFeed === "function") v10LoadCommunityFeed(false);
+      if (tab === "profile" && typeof v10SyncProfileForm === "function") v10SyncProfileForm();
     }
     function getFavSet() { try { return new Set(JSON.parse(localStorage.getItem("my_fav_lessons") || "[]")); } catch (e) { return new Set(); } }
     function saveFavSet(s) { localStorage.setItem("my_fav_lessons", JSON.stringify(Array.from(s))); }
@@ -748,7 +947,7 @@
       document.getElementById("btnLogin").disabled = true;
       document.getElementById("authMsg").textContent = "Đang mở góc học tập của bạn...";
       try {
-        const res = await callApi("login", { fullName, email, subscribed });
+        const res = await callApi("login", { fullName, email, subscribed, refCode: (typeof v10GetIncomingRef === "function" ? v10GetIncomingRef() : "") });
         document.getElementById("btnLogin").disabled = false;
         document.getElementById("authMsg").textContent = "";
         currentStudent = res.student;
@@ -767,7 +966,14 @@
     function renderHeader(motivation) {
       document.getElementById("stName").textContent = currentStudent.fullName;
       document.getElementById("stDriveLink").href = currentStudent.folderUrl;
-      if (motivation) { document.getElementById("stRank").textContent = "🏅 " + motivation.rank; document.getElementById("stCheerMsg").textContent = motivation.message; }
+      const avEl = document.getElementById("stHeaderAvatar");
+      if (avEl) avEl.src = currentStudent.avatarUrl || "assets/logos/youtube.png";
+      const xpEl = document.getElementById("stXpPill");
+      if (xpEl) xpEl.textContent = "⚡ " + (currentStudent.xp || 0) + " XP · 🔥 " + (currentStudent.streak || 0) + " ngày";
+      if (currentStudent.rankTitle) document.getElementById("stRank").textContent = currentStudent.rankTitle;
+      else if (motivation) document.getElementById("stRank").textContent = "🏅 " + motivation.rank;
+      if (motivation) document.getElementById("stCheerMsg").textContent = motivation.message;
+      if (typeof v10SyncProfileForm === "function") v10SyncProfileForm();
     }
 
     function renderLesson(lesson) {
@@ -846,6 +1052,7 @@
         renderHeader(res.motivation);
         let expHtml = res.details.map(d => `<div style="font-size:13px;margin-top:4px;color:#0C4A6E;">${d.isRight ? "✅" : "💡"} ${d.exp}</div>`).join("");
         document.getElementById("submitResult").innerHTML = `<div style="background:#ECFDF5;border:2px solid #10B981;padding:16px;border-radius:14px;"><strong style="color:#DC2626;font-size:16px;">🎉 Điểm của bạn: ${res.score}/100 (${res.correctCount}/${res.totalQuestions} câu đúng)</strong><div style="color:#047857;font-weight:700;margin:6px 0;">${res.praise}</div>${expHtml}<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;"><button class="btn btn-sm" onclick="goNextLesson()">Học Bài Tiếp Theo →</button><a href="${res.savedFileUrl}" target="_blank" class="btn btn-ocean btn-sm">📄 Xem Bài Đã Lưu</a></div></div>`;
+        if (typeof v10ShowCelebrationPopup === "function") v10ShowCelebrationPopup(res);
       } catch (err) {
         document.getElementById("btnSubmit").disabled = false;
         document.getElementById("submitResult").innerHTML = `<span style="color:#DC2626;font-weight:700;">Lỗi: ${err.message || err}</span>`;
@@ -2237,6 +2444,500 @@
         } catch (e) {}
       }, 650);
     }
+  });
+})();
+</script>
+
+
+<style id="v10GamificationSocialCss">
+  .v10-avatar-lg { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 3px solid #F5C542; box-shadow: 0 4px 12px rgba(2,132,199,.18); cursor: pointer; background: #FFFFFF; }
+  .v10-avatar-xl { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 4px solid #F5C542; box-shadow: 0 8px 22px rgba(2,132,199,.22); background: #FFFFFF; }
+  .v10-avatar-sm { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #F5C542; cursor: pointer; background: #FFFFFF; flex-shrink: 0; }
+  .v10-avatar-xs { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid #BAE6FD; background: #FFFFFF; flex-shrink: 0; }
+  .v10-xp-pill { display: inline-block; background: linear-gradient(135deg,#FEF3C7,#FDE68A); color: #92400E; border: 1px solid #F59E0B; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 800; }
+  .v10-badge-gold { display: inline-block; background: linear-gradient(135deg,#FFFBEB,#FEF3C7); color: #B45309; border: 1.5px solid #F5C542; border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 800; }
+  .v10-rank-card { background: linear-gradient(135deg,#F0F9FF,#FFFFFF); border: 2px solid #BAE6FD; border-radius: 16px; padding: 14px 18px; margin-bottom: 16px; text-align: center; }
+  .v10-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .v10-pod-item { background: #FFFFFF; border: 2px solid #E0F2FE; border-radius: 16px; padding: 14px 10px; text-align: center; cursor: pointer; transition: transform .15s ease; }
+  .v10-pod-item:hover { transform: translateY(-3px); border-color: #0284C7; }
+  .v10-pod-item.top1 { background: linear-gradient(180deg,#FFFBEB,#FFFFFF); border-color: #F5C542; box-shadow: 0 8px 20px rgba(245,197,66,.22); }
+  .v10-lb-list { display: flex; flex-direction: column; gap: 8px; }
+  .v10-lb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #F8FAFC; border: 1.5px solid #E0F2FE; border-radius: 14px; padding: 10px 14px; cursor: pointer; transition: background .15s; }
+  .v10-lb-row:hover { background: #F0F9FF; border-color: #38BDF8; }
+  .v10-lb-row.me { background: #FFFBEB; border-color: #F59E0B; }
+  .v10-feed-list { display: flex; flex-direction: column; gap: 14px; }
+  .v10-post { background: #FFFFFF; border: 1.5px solid #BAE6FD; border-radius: 18px; padding: 16px; text-align: left; box-shadow: 0 4px 14px rgba(2,132,199,.06); }
+  .v10-post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .v10-post-body { background: #F0F9FF; border-radius: 12px; padding: 12px 14px; color: #0C4A6E; font-size: 14px; line-height: 1.55; margin-bottom: 10px; }
+  .v10-post-actions { display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid #E0F2FE; padding-top: 10px; }
+  .v10-react-btn { background: #F8FAFC; border: 1.5px solid #BAE6FD; color: #0369A1; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .v10-react-btn.active-love { background: #FEF2F2; border-color: #DC2626; color: #DC2626; }
+  .v10-react-btn.active-like { background: #EFF6FF; border-color: #1877F2; color: #1877F2; }
+  .v10-cmt-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .v10-cmt-item { display: flex; align-items: flex-start; gap: 8px; background: #F8FAFC; border-radius: 12px; padding: 8px 10px; font-size: 13px; color: #0C4A6E; }
+  .v10-cmt-form { display: flex; gap: 6px; margin-top: 8px; }
+  .v10-cmt-form input { flex: 1; border: 1.5px solid #BAE6FD; border-radius: 999px; padding: 8px 14px; font-size: 13px; outline: none; }
+  .v10-ref-box { background: linear-gradient(135deg,#FEF2F2,#FFFBEB); border: 2px solid #F5C542; border-radius: 16px; padding: 16px; margin-bottom: 18px; text-align: center; }
+  .v10-ref-row { display: flex; gap: 8px; max-width: 560px; margin: 0 auto 10px; flex-wrap: wrap; justify-content: center; }
+  .v10-ref-input { flex: 1; min-width: 220px; border: 1.5px solid #BAE6FD; border-radius: 999px; padding: 9px 14px; font-weight: 700; color: #0C4A6E; background: #FFFFFF; text-align: center; }
+  .v10-share-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .v10-inv-count { background: #0284C7; color: #FFFFFF; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 800; }
+  .v10-profile-grid { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; }
+  .v10-avatar-editor { text-align: center; background: #F0F9FF; border: 1.5px solid #BAE6FD; border-radius: 16px; padding: 16px; }
+  .v10-profile-form { text-align: left; }
+  .v10-lbl { display: block; font-size: 12.5px; font-weight: 800; color: #0369A1; margin: 8px 0 4px; }
+  .v10-input { width: 100%; border: 1.5px solid #BAE6FD; border-radius: 12px; padding: 10px 12px; font-size: 14px; color: #0C4A6E; font-family: inherit; box-sizing: border-box; }
+  .v10-brand-bar { max-width: 960px; margin: 18px auto 26px; background: #FFFFFF; border: 2px solid #BAE6FD; border-radius: 20px; padding: 18px 16px; text-align: center; box-shadow: 0 8px 24px rgba(2,132,199,.08); }
+  .v10-brand-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 12px; }
+  .v10-brand-item { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 92px; padding: 8px 6px; border-radius: 14px; text-decoration: none; color: #0C4A6E; font-size: 11.5px; font-weight: 800; border: 1.5px solid #E0F2FE; background: #F8FAFC; transition: transform .15s, border-color .15s; }
+  .v10-brand-item:hover { transform: translateY(-3px); border-color: #0284C7; background: #F0F9FF; }
+  .v10-brand-item img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(2,132,199,.15); }
+  .v10-modal { position: fixed; inset: 0; background: rgba(12,74,110,.55); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
+  .v10-modal.hidden { display: none !important; }
+  .v10-modal-box { position: relative; background: #FFFFFF; border: 3px solid #F5C542; border-radius: 24px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px 20px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  .v10-modal-close { position: absolute; top: 12px; right: 14px; background: #F1F5F9; border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; color: #0C4A6E; cursor: pointer; }
+  .v10-confetti-strip { font-size: 22px; letter-spacing: 6px; margin-bottom: 6px; }
+  .v10-celeb-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 12px 0; }
+  .v10-stat-mini { background: #F0F9FF; border: 1.5px solid #BAE6FD; border-radius: 12px; padding: 8px 6px; }
+  .v10-stat-mini b { display: block; font-size: 16px; color: #DC2626; }
+  .v10-stat-mini span { font-size: 11px; color: #0369A1; font-weight: 700; }
+  .v10-chat-fab { position: fixed; right: 20px; bottom: 20px; width: 64px; height: 64px; border-radius: 50%; border: 3px solid #F5C542; padding: 0; background: #FFFFFF; box-shadow: 0 10px 26px rgba(2,132,199,.35); cursor: pointer; z-index: 9990; transition: transform .15s; }
+  .v10-chat-fab:hover { transform: scale(1.07); }
+  .v10-chat-fab img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .v10-chat-dot { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; background: #10B981; border: 2px solid #FFFFFF; border-radius: 50%; }
+  .v10-chat-panel { position: fixed; right: 20px; bottom: 94px; width: 360px; max-width: calc(100vw - 28px); height: 490px; max-height: calc(100vh - 120px); background: #FFFFFF; border: 2px solid #0284C7; border-radius: 20px; box-shadow: 0 18px 44px rgba(12,74,110,.28); z-index: 9991; display: flex; flex-direction: column; overflow: hidden; }
+  .v10-chat-panel.hidden { display: none !important; }
+  .v10-chat-head { background: linear-gradient(135deg,#0284C7,#0369A1); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .v10-chat-msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #F8FAFC; }
+  .v10-msg { max-width: 86%; padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; text-align: left; }
+  .v10-msg.bot { align-self: flex-start; background: #FFFFFF; border: 1px solid #BAE6FD; color: #0C4A6E; }
+  .v10-msg.user { align-self: flex-end; background: #0284C7; color: #FFFFFF; }
+  .v10-chat-quick { display: flex; gap: 6px; padding: 6px 10px; overflow-x: auto; background: #F0F9FF; border-top: 1px solid #E0F2FE; }
+  .v10-chat-quick button { white-space: nowrap; background: #FFFFFF; border: 1px solid #BAE6FD; color: #0369A1; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .v10-chat-input-row { display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid #E0F2FE; background: #FFFFFF; }
+  .v10-chat-input-row input { flex: 1; border: 1.5px solid #BAE6FD; border-radius: 999px; padding: 8px 12px; font-size: 13px; outline: none; }
+  .v10-chat-input-row button { background: #DC2626; color: #FFFFFF; border: none; border-radius: 999px; padding: 8px 14px; font-weight: 800; cursor: pointer; }
+  .v10-chat-foot { background: #EFF6FF; padding: 7px; text-align: center; border-top: 1px solid #DBEAFE; }
+  .v10-chat-foot a { color: #0284C7; font-size: 12px; font-weight: 800; text-decoration: none; }
+  @media (max-width: 680px) {
+    .v10-profile-grid { grid-template-columns: 1fr; }
+    .v10-podium { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script id="v10GamificationSocialScript">
+(function () {
+  const DEFAULT_AVATAR = "assets/logos/youtube.png";
+  const WEBAPP_BASE = "https://buutammuce.github.io/tu_hoc_tieng_trung/";
+  let v10PendingAvatarB64 = "";
+  let v10ResetAvatarFlag = false;
+  let v10LbLoaded = false;
+  let v10FeedLoaded = false;
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // 1. Ghi nhận mã giới thiệu ?ref=3C5E4BM từ URL
+  function captureIncomingRef() {
+    try {
+      const m = window.location.search.match(/[?&]ref=([A-Za-z0-9]{4,16})/i);
+      if (m) {
+        const code = m[1].toUpperCase();
+        localStorage.setItem("v10_incoming_ref", code);
+        const authCard = document.getElementById("auth-card");
+        if (authCard && !document.getElementById("v10RefWelcomeBanner")) {
+          const div = document.createElement("div");
+          div.id = "v10RefWelcomeBanner";
+          div.style.cssText = "background:#FFFBEB;border:1.5px solid #F5C542;color:#B45309;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px;font-weight:700;text-align:center;";
+          div.innerHTML = "🎁 Bạn được mời qua mã giới thiệu <strong>" + esc(code) + "</strong>! Đăng ký học ngay để nhận thưởng <strong>+30 XP</strong> khởi đầu nhé!";
+          authCard.insertBefore(div, authCard.firstChild);
+        }
+      }
+    } catch (e) {}
+  }
+
+  window.v10GetIncomingRef = function () {
+    try { return localStorage.getItem("v10_incoming_ref") || ""; } catch (e) { return ""; }
+  };
+
+  window.v10CloseModal = function (id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("hidden");
+  };
+
+  // 2. Hiển thị Popup Chúc Mừng sau mỗi lượt học (có Avatar / Logo YouTube + Tên + XP + Link mời)
+  window.v10ShowCelebrationPopup = function (res) {
+    const st = (res && res.student) || currentStudent || {};
+    const gm = (res && res.gamification) || {};
+    const av = st.avatarUrl || DEFAULT_AVATAR;
+    document.getElementById("v10CelebAvatar").src = av;
+    document.getElementById("v10CelebRank").textContent = gm.rankTitle || st.rankTitle || "🏆 Học Viên Xuất Sắc";
+    document.getElementById("v10CelebTitle").textContent = "Chúc mừng " + (st.fullName || "bạn") + " hoàn thành bài học!";
+    document.getElementById("v10CelebSub").textContent = (res && res.praise) || "Bạn đang tiến bộ tuyệt vời mỗi ngày!";
+    document.getElementById("v10CelebStats").innerHTML =
+      '<div class="v10-stat-mini"><b>' + (res.score || 100) + '/100</b><span>Điểm bài học</span></div>' +
+      '<div class="v10-stat-mini"><b>+' + (gm.xpEarned || 100) + ' XP</b><span>Thưởng thành tích</span></div>' +
+      '<div class="v10-stat-mini"><b>🔥 ' + (st.streak || 1) + ' ngày</b><span>Chuỗi học tập</span></div>';
+    const mailNote = document.getElementById("v10CelebMailNote");
+    if (mailNote) {
+      mailNote.textContent = (res && res.delivery && res.delivery.emailSent)
+        ? "📧 Đã tự động gửi Thư Chúc Mừng & Phiếu Tài Liệu về Gmail của bạn!"
+        : "🌟 Kết quả của bạn đã được đăng lên Bảng Vinh Danh Cộng Đồng để mọi người chúc mừng!";
+    }
+    document.getElementById("v10CelebrationModal").classList.remove("hidden");
+    v10LbLoaded = false;
+    v10FeedLoaded = false;
+  };
+
+  // 3. Bảng Xếp Hạng Đua Thành Tích
+  window.v10LoadLeaderboard = async function (force) {
+    if (v10LbLoaded && !force) return;
+    const listEl = document.getElementById("v10LeaderboardList");
+    listEl.innerHTML = "Đang tải bảng xếp hạng...";
+    try {
+      const res = await callApi("leaderboard", { email: currentStudent ? currentStudent.email : "" });
+      const rows = (res && res.leaderboard) || [];
+      v10LbLoaded = true;
+      const sumEl = document.getElementById("v10MyRankSummary");
+      if (currentStudent && sumEl) {
+        const me = rows.find(r => r.isMe);
+        const pct = Math.min(100, Math.round(((currentStudent.xp || 0) / Math.max(1, currentStudent.nextLevelXp || 300)) * 100));
+        sumEl.innerHTML =
+          '<div style="font-size:14px;font-weight:800;color:#0C4A6E;">Hạng hiện tại của bạn: <span style="color:#DC2626;">#' + (me ? me.position : "-") + '</span> / ' + (res.totalStudents || rows.length) + ' học viên · ' + esc(currentStudent.rankTitle || "") + '</div>' +
+          '<div style="background:#E0F2FE;height:10px;border-radius:999px;overflow:hidden;max-width:420px;margin:8px auto;"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#0284C7,#F59E0B);"></div></div>' +
+          '<div style="font-size:12px;color:#0369A1;">⚡ ' + (currentStudent.xp || 0) + ' / ' + (currentStudent.nextLevelXp || 300) + ' XP lên cấp tiếp theo · 🤝 Đã mời: ' + (currentStudent.invitedCount || 0) + ' bạn</div>';
+      }
+      const podEl = document.getElementById("v10Podium");
+      const top3 = rows.slice(0, 3);
+      const medals = ["🥇 Hạng 1", "🥈 Hạng 2", "🥉 Hạng 3"];
+      podEl.innerHTML = top3.map((r, i) =>
+        '<div class="v10-pod-item ' + (i === 0 ? 'top1' : '') + '" onclick="v10OpenPeerProfile(\'' + esc(r.refCode) + '\',\'' + esc(r.studentId) + '\')">' +
+        '<div style="font-weight:800;font-size:13px;color:#B45309;margin-bottom:6px;">' + medals[i] + '</div>' +
+        '<img src="' + esc(r.avatarUrl || DEFAULT_AVATAR) + '" class="v10-avatar-lg" style="margin:0 auto 6px;display:block;">' +
+        '<div style="font-weight:800;color:#0C4A6E;font-size:14px;">' + esc(r.fullName) + '</div>' +
+        '<div style="font-size:12px;color:#DC2626;font-weight:800;margin-top:3px;">⚡ ' + r.xp + ' XP</div>' +
+        '<div style="font-size:11.5px;color:#0369A1;">📖 ' + r.completedCount + ' bài · 🔥 ' + r.streak + ' ngày</div>' +
+        '</div>'
+      ).join("");
+
+      if (!rows.length) {
+        listEl.innerHTML = '<div style="text-align:center;color:#0369A1;">Chưa có dữ liệu xếp hạng. Hãy hoàn thành bài học đầu tiên để dẫn đầu nhé!</div>';
+        return;
+      }
+      listEl.innerHTML = rows.map(r =>
+        '<div class="v10-lb-row ' + (r.isMe ? 'me' : '') + '" onclick="v10OpenPeerProfile(\'' + esc(r.refCode) + '\',\'' + esc(r.studentId) + '\')">' +
+        '<div style="display:flex;align-items:center;gap:10px;">' +
+        '<strong style="width:28px;text-align:center;color:#DC2626;">#' + r.position + '</strong>' +
+        '<img src="' + esc(r.avatarUrl || DEFAULT_AVATAR) + '" class="v10-avatar-sm">' +
+        '<div style="text-align:left;"><strong style="color:#0C4A6E;font-size:14px;">' + esc(r.fullName) + (r.isMe ? ' (Bạn)' : '') + '</strong>' +
+        '<div style="font-size:11.5px;color:#0369A1;">' + esc(r.rankTitle) + ' · 📖 ' + r.completedCount + ' bài · 🔥 ' + r.streak + ' ngày · 🤝 ' + (r.invitedCount || 0) + ' bạn</div></div>' +
+        '</div>' +
+        '<span class="v10-xp-pill">⚡ ' + r.xp + ' XP</span>' +
+        '</div>'
+      ).join("");
+    } catch (e) {
+      listEl.innerHTML = '<div style="color:#DC2626;">Không tải được bảng xếp hạng: ' + esc(e.message || e) + '</div>';
+    }
+  };
+
+  // 4. Bảng Tin Mạng Xã Hội Cổ Vũ (Thả Tim, Like, Comment, Xem Hồ Sơ)
+  window.v10LoadCommunityFeed = async function (force) {
+    if (v10FeedLoaded && !force) return;
+    const feedEl = document.getElementById("v10FeedList");
+    feedEl.innerHTML = "Đang tải bảng tin vinh danh...";
+    try {
+      const res = await callApi("communityFeed", { email: currentStudent ? currentStudent.email : "", limit: 35 });
+      const posts = (res && res.posts) || [];
+      v10FeedLoaded = true;
+      if (!posts.length) {
+        feedEl.innerHTML = '<div style="text-align:center;color:#0369A1;padding:18px;">Chưa có bài vinh danh nào. Hoàn thành buổi học hôm nay để là người đầu tiên lên bảng vàng nhé!</div>';
+        return;
+      }
+      feedEl.innerHTML = posts.map(p => {
+        const cmtsHtml = (p.comments || []).map(c =>
+          '<div class="v10-cmt-item"><img src="' + esc(c.avatarUrl || DEFAULT_AVATAR) + '" class="v10-avatar-xs"><div><strong>' + esc(c.fullName) + ':</strong> ' + esc(c.text) + '</div></div>'
+        ).join("");
+        return '<div class="v10-post" id="post_' + esc(p.postId) + '">' +
+          '<div class="v10-post-head">' +
+          '<img src="' + esc(p.avatarUrl || DEFAULT_AVATAR) + '" class="v10-avatar-sm" onclick="v10OpenPeerProfile(\'' + esc(p.refCode) + '\',\'\')">' +
+          '<div style="flex:1;"><strong style="color:#0C4A6E;cursor:pointer;" onclick="v10OpenPeerProfile(\'' + esc(p.refCode) + '\',\'\')">' + esc(p.fullName) + '</strong>' +
+          '<div style="font-size:11.5px;color:#64748B;">' + esc(p.timestamp) + ' · <span style="color:#DC2626;font-weight:700;">+' + p.xpEarned + ' XP</span></div></div>' +
+          '<button type="button" class="nav-pill-btn" onclick="v10OpenPeerProfile(\'' + esc(p.refCode) + '\',\'\')">👤 Xem hồ sơ</button>' +
+          '</div>' +
+          '<div class="v10-post-body">' + esc(p.content) + '</div>' +
+          '<div class="v10-post-actions">' +
+          '<button type="button" class="v10-react-btn ' + (p.hasLoved ? 'active-love' : '') + '" onclick="v10ReactPost(\'' + esc(p.postId) + '\',\'love\',this)">❤️ Thả tim (<span class="cnt">' + p.loveCount + '</span>)</button>' +
+          '<button type="button" class="v10-react-btn ' + (p.hasLiked ? 'active-like' : '') + '" onclick="v10ReactPost(\'' + esc(p.postId) + '\',\'like\',this)">👍 Like (<span class="cnt">' + p.likeCount + '</span>)</button>' +
+          '<button type="button" class="v10-react-btn" onclick="v10SharePostLink(\'' + esc(p.refCode) + '\',' + Number(p.day || 1) + ')">🔗 Chia sẻ cổ vũ</button>' +
+          '</div>' +
+          '<div class="v10-cmt-list" id="cmts_' + esc(p.postId) + '">' + cmtsHtml + '</div>' +
+          '<div class="v10-cmt-form">' +
+          '<input id="cmtIn_' + esc(p.postId) + '" type="text" placeholder="Viết lời chúc mừng cổ vũ bạn ấy (+5 XP)..." onkeydown="if(event.key===\'Enter\') v10SendComment(\'' + esc(p.postId) + '\')">' +
+          '<button type="button" class="btn btn-sm" onclick="v10SendComment(\'' + esc(p.postId) + '\')">Gửi</button>' +
+          '</div>' +
+          '</div>';
+      }).join("");
+    } catch (e) {
+      feedEl.innerHTML = '<div style="color:#DC2626;">Lỗi tải bảng tin: ' + esc(e.message || e) + '</div>';
+    }
+  };
+
+  window.v10ReactPost = async function (postId, type, btn) {
+    if (!currentStudent) return showToast("Vui lòng đăng nhập trước nhé!");
+    try {
+      const res = await callApi("reactPost", { postId, email: currentStudent.email, type });
+      if (res && res.ok) {
+        const cntEl = btn.querySelector(".cnt");
+        if (cntEl) cntEl.textContent = res.count;
+        btn.classList.toggle(type === "love" ? "active-love" : "active-like", res.active);
+        if (res.active) showToast(type === "love" ? "❤️ Đã thả tim cổ vũ (+2 XP)!" : "👍 Đã bấm Like chúc mừng (+2 XP)!");
+      }
+    } catch (e) { showToast("Lỗi: " + (e.message || e)); }
+  };
+
+  window.v10SendComment = async function (postId) {
+    if (!currentStudent) return showToast("Vui lòng đăng nhập trước nhé!");
+    const inp = document.getElementById("cmtIn_" + postId);
+    const text = inp ? inp.value.trim() : "";
+    if (!text) return;
+    inp.disabled = true;
+    try {
+      const res = await callApi("commentPost", { postId, email: currentStudent.email, fullName: currentStudent.fullName, text });
+      inp.disabled = false;
+      if (res && res.ok && res.comment) {
+        inp.value = "";
+        const wrap = document.getElementById("cmts_" + postId);
+        if (wrap) {
+          const item = document.createElement("div");
+          item.className = "v10-cmt-item";
+          item.innerHTML = '<img src="' + esc(res.comment.avatarUrl || DEFAULT_AVATAR) + '" class="v10-avatar-xs"><div><strong>' + esc(res.comment.fullName) + ':</strong> ' + esc(res.comment.text) + '</div>';
+          wrap.appendChild(item);
+        }
+        showToast("💬 Đã gửi lời chúc mừng (+5 XP)!");
+      }
+    } catch (e) { inp.disabled = false; showToast("Lỗi: " + (e.message || e)); }
+  };
+
+  window.v10SharePostLink = function (refCode, dayNum) {
+    const myRef = (currentStudent && currentStudent.refCode) || refCode || "";
+    const url = WEBAPP_BASE + "?day=" + (dayNum || 1) + (myRef ? ("&ref=" + myRef) : "");
+    navigator.clipboard && navigator.clipboard.writeText(url);
+    showToast("🔗 Đã sao chép link bài học & mã mời của bạn!");
+  };
+
+  // 5. Xem Hồ Sơ Học Tập Của Thành Viên Khác
+  window.v10OpenPeerProfile = async function (refCode, studentId) {
+    const modal = document.getElementById("v10PeerModal");
+    const box = document.getElementById("v10PeerContent");
+    modal.classList.remove("hidden");
+    box.innerHTML = "Đang mở hồ sơ học tập...";
+    try {
+      const res = await callApi("getStudentProfile", { refCode, studentId });
+      if (!res || !res.ok || !res.profile) throw new Error("Không tìm thấy hồ sơ.");
+      const p = res.profile;
+      const bHtml = (p.badges || []).map(b => '<span class="v10-badge-gold" style="margin:3px;">' + esc(b) + '</span>').join("");
+      const histHtml = (p.recentLessons || []).slice(0, 5).map(h =>
+        '<div style="font-size:12.5px;color:#0C4A6E;padding:4px 0;border-bottom:1px dashed #E0F2FE;">📖 Ngày ' + h.day + ': ' + esc(h.title) + ' — <strong style="color:#DC2626;">' + h.score + 'đ</strong></div>'
+      ).join("");
+      box.innerHTML =
+        '<img src="' + esc(p.avatarUrl || DEFAULT_AVATAR) + '" class="v10-avatar-xl" style="margin:0 auto 8px;display:block;">' +
+        '<div class="v10-badge-gold">' + esc(p.rankTitle) + '</div>' +
+        '<h3 style="color:#0C4A6E;margin:8px 0 4px;">' + esc(p.fullName) + '</h3>' +
+        (p.bio ? ('<p style="font-size:13px;color:#0369A1;margin:0 0 8px;">"' + esc(p.bio) + '"</p>') : '') +
+        (p.phone ? ('<div style="font-size:13px;color:#047857;font-weight:700;margin-bottom:8px;">📞 SĐT liên hệ: ' + esc(p.phone) + '</div>') : '') +
+        '<div class="v10-celeb-stats">' +
+        '<div class="v10-stat-mini"><b>⚡ ' + p.xp + '</b><span>Điểm XP</span></div>' +
+        '<div class="v10-stat-mini"><b>📖 ' + p.completedCount + '</b><span>Bài đã học</span></div>' +
+        '<div class="v10-stat-mini"><b>🔥 ' + p.streak + '</b><span>Chuỗi ngày</span></div>' +
+        '</div>' +
+        (bHtml ? ('<div style="margin:8px 0;">' + bHtml + '</div>') : '') +
+        (histHtml ? ('<div style="text-align:left;background:#F8FAFC;border-radius:12px;padding:10px 12px;margin-top:10px;"><strong style="font-size:12.5px;color:#0369A1;">📚 Thành tích gần đây:</strong>' + histHtml + '</div>') : '');
+    } catch (e) {
+      box.innerHTML = '<div style="color:#DC2626;">' + esc(e.message || e) + '</div>';
+    }
+  };
+
+  // 6. Hồ Sơ Cá Nhân + Upload Avatar (tự nén 240x240) + Link Mời ?ref=3C5E4BM
+  window.v10SyncProfileForm = function () {
+    if (!currentStudent) return;
+    const refUrl = WEBAPP_BASE + "?ref=" + (currentStudent.refCode || "");
+    const refInp = document.getElementById("v10RefLinkInput");
+    if (refInp) refInp.value = refUrl;
+    const invEl = document.getElementById("v10InvitedCountBadge");
+    if (invEl) invEl.textContent = "🤝 Đã mời: " + (currentStudent.invitedCount || 0) + " bạn";
+    const av = document.getElementById("v10ProfileAvatarPreview");
+    if (av && !v10PendingAvatarB64) av.src = currentStudent.avatarUrl || DEFAULT_AVATAR;
+    const nEl = document.getElementById("v10ProfName"); if (nEl) nEl.value = currentStudent.fullName || "";
+    const pEl = document.getElementById("v10ProfPhone"); if (pEl) pEl.value = currentStudent.phone || "";
+    const bEl = document.getElementById("v10ProfBio"); if (bEl) bEl.value = currentStudent.bio || "";
+    const bgEl = document.getElementById("v10ProfBadges");
+    if (bgEl) bgEl.innerHTML = (currentStudent.badges || []).map(b => '<span class="v10-badge-gold">' + esc(b) + '</span>').join("");
+  };
+
+  window.v10HandleAvatarFile = function (input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const img = new Image();
+      img.onload = function () {
+        const c = document.createElement("canvas");
+        c.width = 240; c.height = 240;
+        const ctx = c.getContext("2d");
+        const side = Math.min(img.width, img.height);
+        const sx = (img.width - side) / 2;
+        const sy = (img.height - side) / 2;
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, 240, 240);
+        v10PendingAvatarB64 = c.toDataURL("image/jpeg", 0.82);
+        v10ResetAvatarFlag = false;
+        document.getElementById("v10ProfileAvatarPreview").src = v10PendingAvatarB64;
+        showToast("📸 Đã chọn ảnh mới! Hãy bấm 'Lưu Hồ Sơ Cá Nhân' để tải lên kho ảnh.");
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.v10ResetAvatarToYoutube = function () {
+    v10PendingAvatarB64 = "";
+    v10ResetAvatarFlag = true;
+    document.getElementById("v10ProfileAvatarPreview").src = DEFAULT_AVATAR;
+    showToast("🔄 Đã chọn lại Logo Kênh YouTube làm ảnh đại diện. Bấm Lưu để áp dụng!");
+  };
+
+  window.v10SaveProfile = async function () {
+    if (!currentStudent) return;
+    const btn = document.getElementById("v10BtnSaveProfile");
+    const stEl = document.getElementById("v10ProfStatus");
+    btn.disabled = true;
+    stEl.style.color = "#0369A1";
+    stEl.textContent = "Đang lưu hồ sơ & tải ảnh lên kho ảnh học viên...";
+    try {
+      const res = await callApi("updateProfile", {
+        email: currentStudent.email,
+        fullName: document.getElementById("v10ProfName").value.trim(),
+        phone: document.getElementById("v10ProfPhone").value.trim(),
+        bio: document.getElementById("v10ProfBio").value.trim(),
+        avatarBase64: v10PendingAvatarB64,
+        resetAvatar: v10ResetAvatarFlag
+      });
+      btn.disabled = false;
+      v10PendingAvatarB64 = "";
+      v10ResetAvatarFlag = false;
+      if (res && res.ok && res.student) {
+        currentStudent = res.student;
+        renderHeader(null);
+        stEl.style.color = "#047857";
+        stEl.textContent = "✅ " + (res.message || "Đã cập nhật hồ sơ thành công!");
+        showToast("✅ Đã lưu hồ sơ & ảnh đại diện!");
+      }
+    } catch (e) {
+      btn.disabled = false;
+      stEl.style.color = "#DC2626";
+      stEl.textContent = "❌ Lỗi: " + (e.message || e);
+    }
+  };
+
+  window.v10CopyRefLink = function () {
+    const code = (currentStudent && currentStudent.refCode) || "";
+    const url = WEBAPP_BASE + (code ? ("?ref=" + code) : "");
+    if (navigator.clipboard) navigator.clipboard.writeText(url);
+    showToast("📋 Đã sao chép link mời riêng: " + (code ? ("?ref=" + code) : url));
+  };
+
+  window.v10ShareRef = function (platform) {
+    const code = (currentStudent && currentStudent.refCode) || "";
+    const url = WEBAPP_BASE + (code ? ("?ref=" + code) : "");
+    const text = "Cùng mình Tự Học Tiếng Trung Mỗi Ngày chỉ 5 phút miễn phí nhé! Đăng ký qua link này nhận ngay +30 XP: " + url;
+    if (platform === "facebook") window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank");
+    else if (platform === "telegram") window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text), "_blank");
+    else {
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      showToast("💬 Đã copy lời mời kèm link! Dán vào Zalo để rủ bạn bè học cùng nhé.");
+    }
+  };
+
+  // 7. Chèn toàn bộ 8 Logo Thương Hiệu lên WebApp & khuyến khích mời bạn bè
+  function renderV10BrandShowcase(links) {
+    const cfg = links || window.__V96_COMMUNITY || {};
+    const items = [
+      { name: "YouTube", logo: "assets/logos/youtube.png", url: cfg.youtubeUrl || CHANNEL_URL || "https://www.youtube.com/channel/UChlNb-OnZ2dfwuRIOlJi4Nw" },
+      { name: "Group Telegram", logo: "assets/logos/telegram-group.png", url: cfg.telegramUrl || "https://t.me/giadinhgemshoctiengtrung" },
+      { name: "Bot Telegram", logo: "assets/logos/telegram-bot.png", url: (cfg.botUrl ? String(cfg.botUrl).replace(/\{\{DAY\}\}/g, "1") : "https://t.me/TuHocTiengTrungTaiLieu_bot") },
+      { name: "Group Zalo", logo: "assets/logos/zalo.png", url: cfg.zaloUrl || "#" },
+      { name: "Group Facebook", logo: "assets/logos/facebook-group.png", url: cfg.facebookUrl || "#" },
+      { name: "Fanpage FB", logo: "assets/logos/facebook-fanpage.png", url: cfg.facebookFanpageUrl || cfg.facebookUrl || "#" },
+      { name: "TikTok", logo: "assets/logos/tiktok.png", url: cfg.tiktokUrl || "#" },
+      { name: "Instagram", logo: "assets/logos/instagram.png", url: cfg.instagramUrl || "#" }
+    ];
+    let bar = document.getElementById("v10BrandShowcase");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "v10BrandShowcase";
+      bar.className = "v10-brand-bar";
+      document.body.appendChild(bar);
+    }
+    bar.innerHTML =
+      '<div style="font-size:15px;font-weight:800;color:#0C4A6E;">🌊 Hệ Sinh Thái Cộng Đồng Tự Học Tiếng Trung Mỗi Ngày</div>' +
+      '<div style="font-size:12.5px;color:#0369A1;margin-top:3px;">Theo dõi đầy đủ các kênh chính thức &amp; mời bạn bè cùng học để nhận thêm điểm thưởng XP!</div>' +
+      '<div class="v10-brand-grid">' +
+      items.map(it =>
+        '<a class="v10-brand-item" href="' + esc(it.url) + '" ' + (it.url !== "#" ? 'target="_blank" rel="noopener"' : 'onclick="event.preventDefault();showToast(\'Link kênh đang được cập nhật trong Sheet Thông Tin Cố Định!\')"') + '>' +
+        '<img src="' + it.logo + '" alt="' + esc(it.name) + '"><span>' + esc(it.name) + '</span></a>'
+      ).join("") +
+      '</div>' +
+      '<div style="margin-top:14px;"><button type="button" class="btn btn-sm" onclick="v10CopyRefLink()">🎁 Sao Chép Link Mời Bạn Bè Cùng Học (+50 XP)</button></div>';
+
+    const botLink = document.getElementById("v10ChatTgBotLink");
+    if (botLink && cfg.botUrl) botLink.href = String(cfg.botUrl).replace(/\{\{DAY\}\}/g, "1");
+  }
+
+  // 8. Chatbot Trợ Giảng AI & Telegram tích hợp ngay trên WebApp
+  window.v10ToggleChatbot = function () {
+    document.getElementById("v10ChatPanel").classList.toggle("hidden");
+  };
+
+  window.v10QuickAsk = function (q) {
+    document.getElementById("v10ChatInput").value = q;
+    v10SendChatMessage();
+  };
+
+  window.v10SendChatMessage = async function () {
+    const inp = document.getElementById("v10ChatInput");
+    const box = document.getElementById("v10ChatMessages");
+    const btn = document.getElementById("v10ChatSendBtn");
+    const q = inp.value.trim();
+    if (!q) return;
+    inp.value = "";
+    const uDiv = document.createElement("div");
+    uDiv.className = "v10-msg user";
+    uDiv.textContent = q;
+    box.appendChild(uDiv);
+
+    const bDiv = document.createElement("div");
+    bDiv.className = "v10-msg bot";
+    bDiv.textContent = "⏳ Trợ giảng AI đang suy nghĩ...";
+    box.appendChild(bDiv);
+    box.scrollTop = box.scrollHeight;
+    btn.disabled = true;
+
+    try {
+      const curDay = (currentLesson && currentLesson.stt) ? Number(currentLesson.stt) : 1;
+      const res = await callApi("chatbotAsk", { question: q, day: curDay });
+      bDiv.textContent = (res && res.answer) ? res.answer : "Xin lỗi, mình chưa kết nối được máy chủ. Bạn hãy thử bấm link Bot Telegram bên dưới nhé!";
+    } catch (e) {
+      bDiv.textContent = "⚠️ Trợ giảng tạm bận (" + (e.message || e) + "). Bạn có thể bấm nút Mở Bot Telegram bên dưới để được hỗ trợ ngay!";
+    } finally {
+      btn.disabled = false;
+      box.scrollTop = box.scrollHeight;
+    }
+  };
+
+  window.addEventListener("DOMContentLoaded", function () {
+    captureIncomingRef();
+    renderV10BrandShowcase(window.__V96_COMMUNITY);
+    setTimeout(function () { renderV10BrandShowcase(window.__V96_COMMUNITY); }, 1500);
   });
 })();
 </script>
