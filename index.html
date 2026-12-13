@@ -9,7 +9,7 @@
   <!-- 👉 BƯỚC DUY NHẤT KHI NHÚNG GOOGLE SITES: DÁN LINK APPS SCRIPT VÀO ĐÂY   -->
   <!-- ======================================================================= -->
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHJAANquA292hdut2HkCvf62kcL9tNduvHe_QEI_k-j5_r23Y0i5g-P6GW2KFf-xSfKg/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZFcWQVyWGOTEDRFWuD2BwT2GluH7Mzl3yjTIaUaMXa6xQ9j5H5DHHueV41Tfg4jHyjA/exec";
   </script>
   <!-- ======================================================================= -->
 
@@ -1025,9 +1025,17 @@
     }
 
     async function openLessonForReview(dayNum) {
-      showToast("📖 Đang mở bài học...");
+      const target = Math.max(1, Math.min(2190, Number(dayNum) || 1));
+      const maxUnlocked = currentStudent ? Math.max(1, Number(currentStudent.currentDay || 1)) : 1;
+      if (currentStudent && target > maxUnlocked) {
+        showToast("🔒 Bài Ngày " + target + " đang khóa! Hãy hoàn thành & thi đạt ≥ 80/100 điểm Bài Ngày " + maxUnlocked + " trước để mở khóa từng bước nhé!");
+        const jumpInp = document.getElementById("dayJumpInput");
+        if (jumpInp && currentLesson) jumpInp.value = currentLesson.stt;
+        return;
+      }
+      showToast("📖 Đang mở Bài Ngày " + target + "...");
       try {
-        const res = await callApi("lesson", { day: dayNum });
+        const res = await callApi("lesson", { day: target });
         renderLesson(res.lesson || res);
         switchTab("learn", document.getElementById("tabBtnLearn"));
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1051,8 +1059,16 @@
         currentStudent = res.student; myHistory = res.myHistory || myHistory;
         renderHeader(res.motivation);
         let expHtml = res.details.map(d => `<div style="font-size:13px;margin-top:4px;color:#0C4A6E;">${d.isRight ? "✅" : "💡"} ${d.exp}</div>`).join("");
-        document.getElementById("submitResult").innerHTML = `<div style="background:#ECFDF5;border:2px solid #10B981;padding:16px;border-radius:14px;"><strong style="color:#DC2626;font-size:16px;">🎉 Điểm của bạn: ${res.score}/100 (${res.correctCount}/${res.totalQuestions} câu đúng)</strong><div style="color:#047857;font-weight:700;margin:6px 0;">${res.praise}</div>${expHtml}<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;"><button class="btn btn-sm" onclick="goNextLesson()">Học Bài Tiếp Theo →</button><a href="${res.savedFileUrl}" target="_blank" class="btn btn-ocean btn-sm">📄 Xem Bài Đã Lưu</a></div></div>`;
-        if (typeof v10ShowCelebrationPopup === "function") v10ShowCelebrationPopup(res);
+        const isPassed = (res.passed !== false);
+        if (isPassed) {
+          const refTag = (currentStudent && currentStudent.refCode) ? ("d" + currentLesson.stt + "_" + currentStudent.refCode) : ("day_" + currentLesson.stt);
+          const tgBotBtn = `<a href="https://t.me/TuHocTiengTrungTaiLieu_bot?start=${refTag}" target="_blank" rel="noopener" class="btn btn-sm" style="background:#229ED9;border-color:#229ED9;">🤖 Nhận Tài Liệu Bài ${currentLesson.stt} Từ Bot</a>`;
+          document.getElementById("submitResult").innerHTML = `<div style="background:#ECFDF5;border:2px solid #10B981;padding:16px;border-radius:14px;"><strong style="color:#DC2626;font-size:16px;">🎉 ĐẠT CHUẨN: ${res.score}/100 (${res.correctCount}/${res.totalQuestions} câu đúng) — Đã mở khóa Bài Ngày ${Number(currentLesson.stt) + 1}!</strong><div style="color:#047857;font-weight:700;margin:6px 0;">${res.praise}</div>${expHtml}<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"><button class="btn btn-sm" onclick="goNextLesson()">🔓 Học Bài Ngày ${Number(currentLesson.stt) + 1} →</button>${tgBotBtn}<a href="${res.savedFileUrl}" target="_blank" class="btn btn-ocean btn-sm">📄 Xem Bài Đã Lưu</a></div></div>`;
+          if (typeof v10ShowCelebrationPopup === "function") v10ShowCelebrationPopup(res);
+        } else {
+          const encMsg = res.encouraged ? `<div style="background:#FFFBEB;border:1.5px solid #F59E0B;color:#B45309;padding:8px 12px;border-radius:10px;margin:8px 0;font-size:13px;font-weight:700;">💛 Hệ thống đã gửi Thư Động Viên vào Gmail và báo lên Cộng Đồng để cả lớp cùng cổ vũ bạn vượt qua Bài Ngày ${currentLesson.stt}!</div>` : "";
+          document.getElementById("submitResult").innerHTML = `<div style="background:#FFFBEB;border:2px solid #F59E0B;padding:16px;border-radius:14px;"><strong style="color:#B45309;font-size:16px;">🔒 Chưa Mở Khóa Bài Tiếp Theo (${res.score}/100 — Cần đạt từ ${res.passThreshold || 80}/100)</strong><div style="color:#92400E;font-weight:700;margin:6px 0;">${res.praise}</div>${encMsg}${expHtml}<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"><button class="btn btn-sm" onclick="document.getElementById('questionsWrap').scrollIntoView({behavior:'smooth'});">🔁 Ôn Kỹ &amp; Làm Lại Bài Ngày ${currentLesson.stt}</button><button class="nav-pill-btn" onclick="switchTab('community', document.getElementById('tabBtnCommunity'))">💛 Vào Cộng Đồng Nhận Động Lực</button></div></div>`;
+        }
       } catch (err) {
         document.getElementById("btnSubmit").disabled = false;
         document.getElementById("submitResult").innerHTML = `<span style="color:#DC2626;font-weight:700;">Lỗi: ${err.message || err}</span>`;
@@ -2658,7 +2674,8 @@
         const cmtsHtml = (p.comments || []).map(c =>
           '<div class="v10-cmt-item"><img src="' + esc(c.avatarUrl || DEFAULT_AVATAR) + '" class="v10-avatar-xs"><div><strong>' + esc(c.fullName) + ':</strong> ' + esc(c.text) + '</div></div>'
         ).join("");
-        return '<div class="v10-post" id="post_' + esc(p.postId) + '">' +
+        const isSupport = String(p.content || "").indexOf("[CÙNG CỔ VŨ ĐỒNG MÔN]") >= 0;
+        return '<div class="v10-post" id="post_' + esc(p.postId) + '" style="' + (isSupport ? 'background:linear-gradient(135deg,#FFFBEB,#FFFFFF);border:2px solid #F59E0B;' : '') + '">' +
           '<div class="v10-post-head">' +
           '<img src="' + esc(p.avatarUrl || DEFAULT_AVATAR) + '" class="v10-avatar-sm" onclick="v10OpenPeerProfile(\'' + esc(p.refCode) + '\',\'\')">' +
           '<div style="flex:1;"><strong style="color:#0C4A6E;cursor:pointer;" onclick="v10OpenPeerProfile(\'' + esc(p.refCode) + '\',\'\')">' + esc(p.fullName) + '</strong>' +
@@ -2864,7 +2881,7 @@
     const items = [
       { name: "YouTube", logo: "assets/logos/youtube.png", url: cfg.youtubeUrl || CHANNEL_URL || "https://www.youtube.com/channel/UChlNb-OnZ2dfwuRIOlJi4Nw" },
       { name: "Group Telegram", logo: "assets/logos/telegram-group.png", url: cfg.telegramUrl || "https://t.me/giadinhgemshoctiengtrung" },
-      { name: "Bot Telegram", logo: "assets/logos/telegram-bot.png", url: (cfg.botUrl ? String(cfg.botUrl).replace(/\{\{DAY\}\}/g, "1") : "https://t.me/TuHocTiengTrungTaiLieu_bot") },
+      { name: "Bot Telegram", logo: "assets/logos/telegram-bot.png", url: (currentStudent && currentStudent.refCode ? ("https://t.me/TuHocTiengTrungTaiLieu_bot?start=d" + Math.max(1, Number(currentStudent.completedCount || 1)) + "_" + currentStudent.refCode) : (cfg.botUrl ? String(cfg.botUrl).replace(/\{\{DAY\}\}/g, "1") : "https://t.me/TuHocTiengTrungTaiLieu_bot")) },
       { name: "Group Zalo", logo: "assets/logos/zalo.png", url: cfg.zaloUrl || "#" },
       { name: "Group Facebook", logo: "assets/logos/facebook-group.png", url: cfg.facebookUrl || "#" },
       { name: "Fanpage FB", logo: "assets/logos/facebook-fanpage.png", url: cfg.facebookFanpageUrl || cfg.facebookUrl || "#" },
