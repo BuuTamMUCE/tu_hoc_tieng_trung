@@ -12,7 +12,7 @@
   <!-- 👉 BƯỚC DUY NHẤT KHI NHÚNG GOOGLE SITES: DÁN LINK APPS SCRIPT VÀO ĐÂY   -->
   <!-- ======================================================================= -->
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwNW3dlBl02jVhmZzcXuSzRKCUC1iiqGQPFGOGpQEsZmvBh0LalUFC8WH232Kb7ZJx7/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrPI3LuXgU_JxNmbPCiuHZtaeaTuwKOcNvP8MddYAJgAM06hNJWB2rxRNOobOvMP0EIA/exec";
   </script>
   <!-- ======================================================================= -->
 
@@ -368,7 +368,7 @@
 
 
   <!-- ======================================================================= -->
-  <!-- v15.6: TAIWANDIARY PRO UI/UX, DARK MODE, FSRS, DICTIONARY, HANZI PAD    -->
+  <!-- v15.7: TAIWANDIARY PRO UI/UX, DARK MODE, FSRS, DICTIONARY, HANZI PAD    -->
   <!-- ======================================================================= -->
   <style id="v13ProStyles">
     :root {
@@ -670,7 +670,7 @@
 
 <style id="v156Unified3DButtonsCss">
 /* =========================================================================
-   v15.6: HỆ THỐNG NÚT BẤM NỔI KHỐI 3D ĐỒNG BỘ TOÀN HỆ THỐNG (WEBAPP ↔ GMAIL)
+   v15.7: HỆ THỐNG NÚT BẤM NỔI KHỐI 3D ĐỒNG BỘ TOÀN HỆ THỐNG (WEBAPP ↔ GMAIL)
    ========================================================================= */
 :root {
   --v156-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1469,11 +1469,11 @@ body.v13-dark .v13-subtab.active {
       <a id="v10ChatTgBotLink" href="https://t.me/TuHocTiengTrungTaiLieu_bot" target="_blank" rel="noopener">✈️ Mở Bot Telegram Nhận Tài Liệu Riêng</a>
 
       <!-- =============================================================== -->
-      <!-- v15.6 TAB 1: FLASHCARD FSRS & SỔ TAY TỪ VỰNG CÁ NHÂN           -->
+      <!-- v15.7 TAB 1: FLASHCARD FSRS & SỔ TAY TỪ VỰNG CÁ NHÂN           -->
       <!-- =============================================================== -->
       
       <!-- =============================================================== -->
-      <!-- v15.6 TAB: HỌC NGƯỢC (NGƯỜI TRUNG HỌC TIẾNG VIỆT) TỪ BÀI GỐC    -->
+      <!-- v15.7 TAB: HỌC NGƯỢC (NGƯỜI TRUNG HỌC TIẾNG VIỆT) TỪ BÀI GỐC    -->
       <!-- =============================================================== -->
       <div id="tab-reverse" class="hidden">
         <div class="v13-studio-header" style="background:linear-gradient(135deg,#065f46 0%,#059669 60%,#0d9488 100%);">
@@ -1558,7 +1558,7 @@ body.v13-dark .v13-subtab.active {
       </div>
 
       <!-- =============================================================== -->
-      <!-- v15.6 TAB 2: TỪ ĐIỂN PHỒN/GIẢN & BẢNG TẬP VIẾT CHỮ HÁN         -->
+      <!-- v15.7 TAB 2: TỪ ĐIỂN PHỒN/GIẢN & BẢNG TẬP VIẾT CHỮ HÁN         -->
       <!-- =============================================================== -->
       <div id="tab-dict" class="hidden">
         <div class="v13-studio-header">
@@ -1626,7 +1626,7 @@ body.v13-dark .v13-subtab.active {
       </div>
 
       <!-- =============================================================== -->
-      <!-- v15.6 TAB 3: PINYIN · CHÚ ÂM · NGỮ PHÁP · BỘ THỦ · SHADOWING   -->
+      <!-- v15.7 TAB 3: PINYIN · CHÚ ÂM · NGỮ PHÁP · BỘ THỦ · SHADOWING   -->
       <!-- =============================================================== -->
       <div id="tab-ref" class="hidden">
         <div class="v13-studio-header">
@@ -1679,7 +1679,7 @@ body.v13-dark .v13-subtab.active {
       </div>
 
       <!-- =============================================================== -->
-      <!-- v15.6 TAB 4: PHÒNG THI THỬ TOCFL / HSK & QUY ĐỔI ĐIỂM          -->
+      <!-- v15.7 TAB 4: PHÒNG THI THỬ TOCFL / HSK & QUY ĐỔI ĐIỂM          -->
       <!-- =============================================================== -->
       <div id="tab-tocfl" class="hidden">
         <div class="v13-studio-header">
@@ -1784,7 +1784,7 @@ body.v13-dark .v13-subtab.active {
       try {
         const res = await fetch(APPS_SCRIPT_URL + "?action=config");
         const cfg = await res.json();
-        if (cfg && cfg.ok) { applyChannelInfo(cfg.channelUrl, cfg.channelName); if (cfg.branding) v11ApplyDynamicBranding(cfg.branding); if (cfg.communityLinks) { window.__V96_COMMUNITY = cfg.communityLinks; } if (cfg.capabilities) { window.__V154_CAPS = cfg.capabilities; } if (typeof v154ApplyContentVisibilityGuard === "function") v154ApplyContentVisibilityGuard(cfg.capabilities, cfg.communityLinks); }
+        if (cfg && cfg.ok) { applyChannelInfo(cfg.channelUrl, cfg.channelName); if (cfg.branding) v11ApplyDynamicBranding(cfg.branding); if (cfg.communityLinks) { window.__V96_COMMUNITY = cfg.communityLinks; } if (cfg.capabilities) { window.__V154_CAPS = cfg.capabilities; } if (cfg.guideVideos && typeof window.v157RegisterGuideVideos === "function") { window.v157RegisterGuideVideos(cfg.guideVideos); } if (typeof v154ApplyContentVisibilityGuard === "function") v154ApplyContentVisibilityGuard(cfg.capabilities, cfg.communityLinks); }
       } catch (e) {}
     })();
 
@@ -1932,7 +1932,7 @@ body.v13-dark .v13-subtab.active {
       });
     }
 
-    const APP_VERSION = "v15.6";
+    const APP_VERSION = "v15.7";
     function v103GetMaxUnlockedDay() {
       if (!currentStudent) return 1;
       const completed = Math.max(0, Number(currentStudent.completedCount || 0));
@@ -2289,7 +2289,7 @@ body.v13-dark .v13-subtab.active {
       ctx.moveTo(W, 0); ctx.lineTo(0, H);
       ctx.stroke();
       ctx.setLineDash([]);
-      // Chữ mẫu mờ để tô theo (v15.6: tự đồng bộ Giản thể <-> Phồn thể + phông chữ chuẩn)
+      // Chữ mẫu mờ để tô theo (v15.7: tự đồng bộ Giản thể <-> Phồn thể + phông chữ chuẩn)
       if (hwShowGuide && hwCurrentChar) {
         const displayCh = (typeof window.v14Convert === "function") ? window.v14Convert(hwCurrentChar) : hwCurrentChar;
         const isTc = (typeof window.v14GetScript === "function") && window.v14GetScript() === "tc";
@@ -3194,7 +3194,7 @@ body.v13-dark .v13-subtab.active {
   
     // =========================================================================
     // =========================================================================
-    // v15.6: TẢI SẴN NỘI DUNG BÀI HỌC 6 NĂM (CacheStorage + RAM O(1) — 0ms MƯỢT MÀ)
+    // v15.7: TẢI SẴN NỘI DUNG BÀI HỌC 6 NĂM (CacheStorage + RAM O(1) — 0ms MƯỢT MÀ)
     // =========================================================================
     let ghVideosData = null;
     const ghYearCache = {};
@@ -3914,7 +3914,7 @@ body.v13-dark .v13-subtab.active {
     bar.style.display = "block";
     const appTitle = (window.__V11_BRAND && window.__V11_BRAND.appName) ? window.__V11_BRAND.appName : "Tự Học Tiếng Trung Mỗi Ngày";
     bar.innerHTML =
-      '<div style="font-size:15px;font-weight:800;color:#0C4A6E;">Hệ Sinh Thái Cộng Đồng ' + esc(appTitle) + ' <span style="background:#DC2626;color:#FFFFFF;font-size:11px;padding:2px 8px;border-radius:999px;margin-left:4px;">v15.6</span></div>' +
+      '<div style="font-size:15px;font-weight:800;color:#0C4A6E;">Hệ Sinh Thái Cộng Đồng ' + esc(appTitle) + ' <span style="background:#DC2626;color:#FFFFFF;font-size:11px;padding:2px 8px;border-radius:999px;margin-left:4px;">v15.7</span></div>' +
       '<div style="font-size:12.5px;color:#0369A1;margin-top:3px;">Theo dõi các kênh chính thức đã kết nối &amp; mời bạn bè cùng học để nhận thêm điểm thưởng XP!</div>' +
       '<div class="v10-brand-grid">' +
       items.map(it =>
@@ -4059,7 +4059,7 @@ body.v13-dark .v13-subtab.active {
   </script>
 
   <!-- ======================================================================= -->
-  <!-- v15.6 MODALS: TRA TỪ ĐIỂN NHANH & CÀI ĐẶT HỌC TẬP                      -->
+  <!-- v15.7 MODALS: TRA TỪ ĐIỂN NHANH & CÀI ĐẶT HỌC TẬP                      -->
   <!-- ======================================================================= -->
   <div id="v13QuickDictModal" class="v13-modal-backdrop hidden" onclick="if(event.target===this)v13CloseModals()">
     <div class="v13-modal-box">
@@ -4075,7 +4075,7 @@ body.v13-dark .v13-subtab.active {
   <div id="v13SettingsModal" class="v13-modal-backdrop hidden" onclick="if(event.target===this)v13CloseModals()">
     <div class="v13-modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3 style="margin:0;">⚙️ Cài Đặt Giao Diện &amp; Học Tập (v15.6)</h3>
+        <h3 style="margin:0;">⚙️ Cài Đặt Giao Diện &amp; Học Tập (v15.7)</h3>
         <button type="button" class="v13-qbtn" onclick="v13CloseModals()">✕ Đóng</button>
       </div>
       <div style="display:grid;gap:14px;text-align:left;">
@@ -4121,7 +4121,7 @@ body.v13-dark .v13-subtab.active {
   </div>
 
   <!-- ======================================================================= -->
-  <!-- v15.6 TAIWANDIARY PRO ENGINE                                            -->
+  <!-- v15.7 TAIWANDIARY PRO ENGINE                                            -->
   <!-- ======================================================================= -->
   <script>
   (function () {
@@ -5333,7 +5333,7 @@ body.v13-dark .v13-subtab.active {
 
 
   <!-- ======================================================================= -->
-  <!-- v15.6 ENGINE: LIVE 簡↔繁 CONVERTER · VI/EN/ZH I18N · REVERSE LEARNING   -->
+  <!-- v15.7 ENGINE: LIVE 簡↔繁 CONVERTER · VI/EN/ZH I18N · REVERSE LEARNING   -->
   <!-- ======================================================================= -->
   <script>
   (function () {
@@ -5471,13 +5471,13 @@ body.v13-dark .v13-subtab.active {
           }
         }
       }
-      // v15.6: Đồng bộ tức thì Canvas Tập Viết Pro Studio (tab-dict) theo Giản/Phồn
+      // v15.7: Đồng bộ tức thì Canvas Tập Viết Pro Studio (tab-dict) theo Giản/Phồn
       if (typeof window.v13RenderWriteChips === "function") window.v13RenderWriteChips();
       const v13Inp = document.getElementById("v13WriteCharInput");
       if (v13Inp && typeof window.v13SetWriteChar === "function") {
         window.v13SetWriteChar(window.v14Convert(v13Inp.value || "爱"));
       }
-      // v15.6: Đồng bộ tức thì Học Ngược (tab-reverse) giữ nguyên vị trí thẻ/câu hỏi hiện tại
+      // v15.7: Đồng bộ tức thì Học Ngược (tab-reverse) giữ nguyên vị trí thẻ/câu hỏi hiện tại
       if (typeof v14RefreshReverseScriptOnly === "function") v14RefreshReverseScriptOnly();
       convertProTabsDom();
       v14UpdateReverseScriptBadge();
@@ -5863,7 +5863,7 @@ body.v13-dark .v13-subtab.active {
 
 <script>
 // =========================================================================
-// v15.6: BỘ BẢO VỆ HIỂN THỊ NỘI DUNG — TỰ ẨN TÍNH NĂNG CHƯA CÓ DỮ LIỆU DRIVE/SHEET
+// v15.7: BỘ BẢO VỆ HIỂN THỊ NỘI DUNG — TỰ ẨN TÍNH NĂNG CHƯA CÓ DỮ LIỆU DRIVE/SHEET
 // =========================================================================
 function v154ApplyContentVisibilityGuard(caps, links) {
   const c = caps || window.__V154_CAPS || null;
@@ -5938,6 +5938,225 @@ function v154SyncLessonVideoVisibility() {
     setTimeout(function() {
       v154ApplyContentVisibilityGuard(window.__V154_CAPS, window.__V96_COMMUNITY);
     }, 150);
+  });
+})();
+</script>
+
+<!-- v15.7: POPUP VIDEO HƯỚNG DẪN NGƯỜI MỚI & THƯ VIỆN VIDEO HƯỚNG DẪN 3D -->
+<style id="v157GuidePopupCss">
+.v157-guide-backdrop {
+  position: fixed; inset: 0; z-index: 99990;
+  background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center; padding: 14px;
+}
+.v157-guide-backdrop.hidden { display: none !important; }
+.v157-guide-modal {
+  width: 100%; max-width: 780px; background: #FFFFFF; border-radius: 22px;
+  border: 2px solid #DC2626; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+  animation: v157PopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.v13-dark .v157-guide-modal { background: #0F172A; color: #F1F5F9; border-color: #EF4444; }
+@keyframes v157PopIn { from { opacity: 0; transform: scale(0.94) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.v157-guide-head {
+  background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+  color: #FFFFFF; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.v157-guide-body { padding: 16px 18px 18px; }
+.v157-guide-video-box {
+  position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 14px;
+  overflow: hidden; background: #020617; border: 2px solid #CBD5E1;
+}
+.v157-guide-video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.v157-guide-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 14px; justify-content: center; }
+.v157-ctx-guide-wrap { display: inline-flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 10px; }
+.v157-ctx-guide-wrap.hidden { display: none !important; }
+</style>
+
+<div id="v157GuideBackdrop" class="v157-guide-backdrop hidden" onclick="if(event.target===this) v157CloseGuideModal()">
+  <div class="v157-guide-modal" role="dialog" aria-modal="true" aria-label="Video Hướng Dẫn Sử Dụng">
+    <div class="v157-guide-head">
+      <div>
+        <div id="v157GuideBadge" style="font-size:11px;font-weight:800;letter-spacing:0.6px;opacity:0.92;text-transform:uppercase;">VIDEO HƯỚNG DẪN TƯƠNG TÁC · v15.7</div>
+        <div id="v157GuideTitle" style="font-size:16.5px;font-weight:900;margin-top:2px;">Hướng Dẫn Sử Dụng Hệ Thống</div>
+      </div>
+      <button type="button" class="v13-qbtn" onclick="v157CloseGuideModal()" style="padding:5px 12px;font-weight:900;">✕</button>
+    </div>
+    <div class="v157-guide-body">
+      <div class="v157-guide-video-box">
+        <iframe id="v157GuideIframe" src="" title="Video hướng dẫn" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div id="v157GuidePills" class="v157-guide-pills"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;">
+        <a id="v157GuideYtLink" href="#" target="_blank" rel="noopener" class="btn btn-ocean btn-sm">▶ Mở Trên YouTube</a>
+        <button type="button" class="btn btn-sm" onclick="v157CloseGuideModal()">✓ Đóng &amp; Bắt Đầu Học Ngay</button>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#64748B;margin-top:8px;">Popup này chỉ tự hiển thị ở lần truy cập đầu tiên. Bạn có thể bấm nút <strong>Hướng Dẫn</strong> bất cứ lúc nào để xem lại.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// v15.7: TỰ ĐỘNG NHẬN DIỆN VIDEO HƯỚNG DẪN YOUTUBE (HD01..HD06) + POPUP LẦN ĐẦU
+// =========================================================================
+(function () {
+  const DISMISS_KEY = "v157_welcome_guide_dismissed";
+  const GUIDE_LABELS = {
+    welcome:      { short: "🎬 HD Người Mới",       full: "Hướng Dẫn Tổng Quan Cho Người Mới" },
+    learn:        { short: "🎬 HD Bài Học & Giản/Phồn", full: "Hướng Dẫn Bài Học & Chuyển Giản/Phồn" },
+    write_speak:  { short: "🎬 HD Tập Viết & Luyện Nói", full: "Hướng Dẫn Tập Viết Ô Mễ & Luyện Nói AI" },
+    reverse_fsrs: { short: "🎬 HD Học Ngược & FSRS", full: "Hướng Dẫn Học Ngược & Flashcard FSRS" },
+    pro_tools:    { short: "🎬 HD Từ Điển & Thi Thử", full: "Hướng Dẫn Từ Điển, Shadowing & Thi Thử" },
+    tips:         { short: "💡 Mẹo Học Nhớ Lâu",    full: "5 Mẹo Tự Học Nhớ Lâu Gấp 3 Lần" }
+  };
+  let guideMap = {};
+  let activeGuideKey = "";
+  let autoPopupChecked = false;
+
+  function mergeGuides(obj) {
+    if (!obj || typeof obj !== "object") return;
+    Object.keys(obj).forEach(function (k) {
+      const it = obj[k];
+      if (it && it.id && /^[A-Za-z0-9_-]{11}$/.test(String(it.id))) {
+        guideMap[k] = {
+          code: it.code || k.toUpperCase(),
+          id: String(it.id),
+          url: it.url || ("https://www.youtube.com/watch?v=" + it.id),
+          title: it.title || (GUIDE_LABELS[k] ? GUIDE_LABELS[k].full : "Video Hướng Dẫn")
+        };
+      }
+    });
+    syncGuideButtonsVisibility();
+    maybeAutoOpenWelcomePopup();
+  }
+
+  function ensureHeaderGuideBtn() {
+    let btn = document.getElementById("v157HeaderGuideBtn");
+    if (!btn) {
+      const topBar = document.querySelector(".top-actions, .v13-topbar-tools, .topbar, header");
+      if (topBar) {
+        btn = document.createElement("button");
+        btn.id = "v157HeaderGuideBtn";
+        btn.type = "button";
+        btn.className = "v13-qbtn hidden";
+        btn.textContent = "🎬 Hướng Dẫn";
+        btn.onclick = function () { window.v157OpenGuideModal("welcome"); };
+        topBar.appendChild(btn);
+      }
+    }
+    return btn;
+  }
+
+  function ensureContextBtn(containerId, btnId, guideKey, labelText) {
+    const host = document.getElementById(containerId);
+    if (!host) return null;
+    let btn = document.getElementById(btnId);
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = btnId;
+      btn.type = "button";
+      btn.className = "v13-qbtn hidden";
+      btn.style.marginBottom = "8px";
+      btn.style.marginRight = "6px";
+      btn.textContent = labelText;
+      btn.onclick = function () { window.v157OpenGuideModal(guideKey); };
+      host.insertBefore(btn, host.firstChild);
+    }
+    return btn;
+  }
+
+  function syncGuideButtonsVisibility() {
+    const keys = Object.keys(guideMap);
+    const hasAny = keys.length > 0;
+    const hdrBtn = ensureHeaderGuideBtn();
+    if (hdrBtn) hdrBtn.classList.toggle("hidden", !hasAny);
+
+    // Chỉ hiển thị nút hướng dẫn tại đúng tính năng NẾU video tương ứng đã có trên YouTube
+    const ctxSpecs = [
+      ["tab-learn",   "v157CtxLearn",   "learn",        GUIDE_LABELS.learn.short],
+      ["tab-learn",   "v157CtxTips",    "tips",         GUIDE_LABELS.tips.short],
+      ["pane-write",  "v157CtxWrite",   "write_speak",  GUIDE_LABELS.write_speak.short],
+      ["pane-speak",  "v157CtxSpeak",   "write_speak",  GUIDE_LABELS.write_speak.short],
+      ["tab-reverse", "v157CtxReverse", "reverse_fsrs", GUIDE_LABELS.reverse_fsrs.short],
+      ["tab-fsrs",    "v157CtxFsrs",    "reverse_fsrs", GUIDE_LABELS.reverse_fsrs.short],
+      ["tab-dict",    "v157CtxDict",    "pro_tools",    GUIDE_LABELS.pro_tools.short],
+      ["tab-tocfl",   "v157CtxTocfl",   "pro_tools",    GUIDE_LABELS.pro_tools.short]
+    ];
+    ctxSpecs.forEach(function (sp) {
+      const b = ensureContextBtn(sp[0], sp[1], sp[2], sp[3]);
+      if (b) b.classList.toggle("hidden", !guideMap[sp[2]]);
+    });
+  }
+
+  function renderModalPills() {
+    const wrap = document.getElementById("v157GuidePills");
+    if (!wrap) return;
+    const order = ["welcome", "learn", "write_speak", "reverse_fsrs", "pro_tools", "tips"];
+    const avail = order.filter(function (k) { return !!guideMap[k]; });
+    wrap.innerHTML = avail.map(function (k) {
+      const lb = GUIDE_LABELS[k] ? GUIDE_LABELS[k].short : k;
+      const act = (k === activeGuideKey) ? " active" : "";
+      return '<button type="button" class="tab-btn' + act + '" style="font-size:12.5px;padding:7px 12px;" onclick="v157OpenGuideModal(\'' + k + '\')">' + lb + '</button>';
+    }).join("");
+  }
+
+  window.v157OpenGuideModal = function (preferredKey) {
+    const keys = Object.keys(guideMap);
+    if (!keys.length) return;
+    const key = (preferredKey && guideMap[preferredKey]) ? preferredKey : (guideMap.welcome ? "welcome" : keys[0]);
+    const g = guideMap[key];
+    activeGuideKey = key;
+    const bd = document.getElementById("v157GuideBackdrop");
+    const ifr = document.getElementById("v157GuideIframe");
+    const ttl = document.getElementById("v157GuideTitle");
+    const bdg = document.getElementById("v157GuideBadge");
+    const ytl = document.getElementById("v157GuideYtLink");
+    if (bdg) bdg.textContent = "VIDEO HƯỚNG DẪN (" + g.code + ") · v15.7";
+    if (ttl) ttl.textContent = g.title;
+    if (ytl) ytl.href = g.url;
+    if (ifr) ifr.src = "https://www.youtube.com/embed/" + g.id + "?rel=0";
+    renderModalPills();
+    if (bd) bd.classList.remove("hidden");
+  };
+
+  window.v157CloseGuideModal = function () {
+    const bd = document.getElementById("v157GuideBackdrop");
+    const ifr = document.getElementById("v157GuideIframe");
+    if (bd) bd.classList.add("hidden");
+    if (ifr) ifr.src = "";
+    try { localStorage.setItem(DISMISS_KEY, "1"); } catch (e) {}
+  };
+
+  function maybeAutoOpenWelcomePopup() {
+    if (autoPopupChecked) return;
+    const keys = Object.keys(guideMap);
+    if (!keys.length) return;
+    autoPopupChecked = true;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(DISMISS_KEY) === "1"; } catch (e) {}
+    if (!dismissed) {
+      setTimeout(function () {
+        window.v157OpenGuideModal(guideMap.welcome ? "welcome" : keys[0]);
+      }, 650);
+    }
+  }
+
+  window.v157RegisterGuideVideos = mergeGuides;
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      const bd = document.getElementById("v157GuideBackdrop");
+      if (bd && !bd.classList.contains("hidden")) window.v157CloseGuideModal();
+    }
+  });
+
+  // Đọc ngay danh sách guides từ data/videos.json trên GitHub Pages (0ms)
+  document.addEventListener("DOMContentLoaded", function () {
+    fetch("data/videos.json?v=" + Date.now())
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.guides) mergeGuides(d.guides); })
+      .catch(function () {});
   });
 })();
 </script>
