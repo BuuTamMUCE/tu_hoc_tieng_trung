@@ -1,7 +1,32 @@
 {
-  "updatedAt": "2026-12-13 22:41:07 GMT+7",
-  "channelName": "Tự Học Tiếng Trung ( Youtube Channel)",
-  "channelUrl": "https://www.youtube.com/channel/UChlNb-OnZ2dfwuRIOlJi4Nw?sub_confirmation=1",
-  "totalPublicVideos": 0,
-  "videos": {}
+  "updated_at": "2026-12-15T06:50:53.606Z",
+  "source": "AppsScript_v15.9",
+  "count": 0,
+  "videos": {},
+  "guides": {
+    "write_speak": {
+      "code": "HD03",
+      "id": "okgBZa9aOLk",
+      "url": "https://www.youtube.com/watch?v=okgBZa9aOLk",
+      "title": "[HD-03] Hướng Dẫn Luyện Viết Chữ Hán Bằng Tay & Chấm Điểm Phát Âm"
+    },
+    "reverse_fsrs": {
+      "code": "HD04",
+      "id": "QZJ7w0B5RUw",
+      "url": "https://www.youtube.com/watch?v=QZJ7w0B5RUw",
+      "title": "[HD-04] Hướng Dẫn Ôn Tập Thẻ Nhớ Flashcard FSRS & Học Ngược Trung - Việt"
+    },
+    "pro_tools": {
+      "code": "HD05",
+      "id": "pXM7jDBk7UU",
+      "url": "https://www.youtube.com/watch?v=pXM7jDBk7UU",
+      "title": "[HD-05] Hướng Dẫn Từ Điển, Pinyin - Chú Âm, Shadowing & Thi Thử Quốc Tế 6 Cấp Độ"
+    },
+    "tips": {
+      "code": "HD06",
+      "id": "ngqPDtsnQIw",
+      "url": "https://www.youtube.com/watch?v=ngqPDtsnQIw",
+      "title": "[HD-06] Bí Quyết Tự Học Tiếng Trung Nhớ Lâu & Duy Trì Chuỗi Học Mỗi Ngày"
+    }
+  }
 }
