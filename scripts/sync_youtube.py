@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Tự động quét kênh YouTube và cập nhật data/videos.json trên GitHub Pages (v15.7).
+Tự động quét kênh YouTube và cập nhật data/videos.json trên GitHub Pages (v15.9).
 - Nhận diện video bài học hằng ngày (Day/Ngày/Bài 1..2190) -> "videos"
 - Tự động nhận diện 6 video hướng dẫn & mẹo học ([HD-01]..[HD-06] hoặc [GUIDE-01]..[GUIDE-06]) -> "guides"
 - Chế độ 1 (Đầy đủ 100% video): Đặt Secret YOUTUBE_API_KEY + YOUTUBE_CHANNEL_ID.
@@ -147,7 +147,7 @@ def main():
 
     vn_tz = timezone(timedelta(hours=7))
     out = {
-        "version": "v15.7",
+        "version": "v15.9",
         "updatedAt": datetime.now(vn_tz).strftime("%Y-%m-%d %H:%M:%S GMT+7"),
         "syncMode": mode,
         "channelId": channel_id,
