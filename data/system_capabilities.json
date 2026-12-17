@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-17T01:33:06.788Z",
+  "updated_at": "2026-12-17T17:19:04.053Z",
   "version": "v15.9-Clean",
   "capabilities": {
     "version": "v15.9-Clean",
-    "checkedAt": "17/12/2026 08:33",
+    "checkedAt": "18/12/2026 00:19",
     "hasBackend": true,
     "availableYears": [
       1,
@@ -19,7 +19,7 @@
     "hasMockExamsJson": true,
     "examPdfCount": 7,
     "hasGitHubCdn": true,
-    "githubRepo": "buutammuce/tu_hoc_tieng_trung",
+    "githubRepo": "BuuTamMUCE/tu_hoc_tieng_trung",
     "scheduledRowsCount": 1095,
     "publishedVideoCount": 86,
     "hasVideos": true,
