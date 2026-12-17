@@ -1,7 +1,50 @@
 {
-  "updatedAt": "",
-  "channelName": "Tên Kênh YouTube Của Bạn",
-  "channelUrl": "",
-  "totalPublicVideos": 0,
-  "videos": {}
+  "updated_at": "2026-12-17T01:09:59.850Z",
+  "source": "AppsScript_v15.9-Clean",
+  "count": 5,
+  "videos": {
+    "1": "XFrAT71Qjzg",
+    "2": "3X1aheBT-dM",
+    "3": "ibfGmd2_jqo",
+    "4": "dGGnSYFn7oY",
+    "5": "IYILXVQ3_Wo"
+  },
+  "guides": {
+    "welcome": {
+      "code": "HD01",
+      "id": "23eSiL8PT3s",
+      "url": "https://www.youtube.com/watch?v=23eSiL8PT3s",
+      "title": "[HD-01] Hướng Dẫn Đăng Nhập & Làm Quen Giao Diện WebApp Học Viên"
+    },
+    "learn": {
+      "code": "HD02",
+      "id": "ZNQkEEL07uc",
+      "url": "https://www.youtube.com/watch?v=ZNQkEEL07uc",
+      "title": "[HD-02] Hướng Dẫn Học Bài Hằng Ngày & Chuyển Đổi Giản Thể - Phồn Thể"
+    },
+    "reverse_fsrs": {
+      "code": "HD04",
+      "id": "QZJ7w0B5RUw",
+      "url": "https://www.youtube.com/watch?v=QZJ7w0B5RUw",
+      "title": "[HD-04] Hướng Dẫn Ôn Tập Thẻ Nhớ Flashcard FSRS & Học Ngược Trung - Việt"
+    },
+    "write_speak": {
+      "code": "HD03",
+      "id": "okgBZa9aOLk",
+      "url": "https://www.youtube.com/watch?v=okgBZa9aOLk",
+      "title": "[HD-03] Hướng Dẫn Luyện Viết Chữ Hán Bằng Tay & Chấm Điểm Phát Âm"
+    },
+    "pro_tools": {
+      "code": "HD05",
+      "id": "pXM7jDBk7UU",
+      "url": "https://www.youtube.com/watch?v=pXM7jDBk7UU",
+      "title": "[HD-05] Hướng Dẫn Từ Điển, Pinyin - Chú Âm, Shadowing & Thi Thử Quốc Tế 6 Cấp Độ"
+    },
+    "tips": {
+      "code": "HD06",
+      "id": "ngqPDtsnQIw",
+      "url": "https://www.youtube.com/watch?v=ngqPDtsnQIw",
+      "title": "[HD-06] Bí Quyết Tự Học Tiếng Trung Nhớ Lâu & Duy Trì Chuỗi Học Mỗi Ngày"
+    }
+  }
 }
