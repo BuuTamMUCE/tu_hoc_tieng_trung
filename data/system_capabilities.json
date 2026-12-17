@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-17T00:35:00Z",
+  "updated_at": "2026-12-17T01:10:06.152Z",
   "version": "v15.9-Clean",
   "capabilities": {
     "version": "v15.9-Clean",
+    "checkedAt": "17/12/2026 08:10",
     "hasBackend": true,
     "availableYears": [
       1,
@@ -16,9 +17,69 @@
     "lessonJsonCount": 6,
     "hasLessonDataOnDrive": true,
     "hasMockExamsJson": true,
+    "examPdfCount": 7,
     "hasGitHubCdn": true,
-    "githubRepo": "BuuTamMUCE/tu_hoc_tieng_trung",
+    "githubRepo": "buutammuce/tu_hoc_tieng_trung",
+    "scheduledRowsCount": 1095,
+    "publishedVideoCount": 86,
     "hasVideos": true,
+    "hasGeminiAI": true,
+    "hasBotTelegram": true,
+    "hasTelegramToken": true,
+    "socialFlags": {
+      "youtube": true,
+      "telegramGroup": true,
+      "telegramBot": true,
+      "zalo": true,
+      "facebookGroup": false,
+      "facebookFanpage": false,
+      "tiktok": false,
+      "instagram": false
+    },
+    "activeSocialCount": 4,
+    "studentCount": 6,
+    "hasWebAppUrl": true,
+    "guideVideos": {
+      "welcome": {
+        "code": "HD01",
+        "id": "23eSiL8PT3s",
+        "url": "https://www.youtube.com/watch?v=23eSiL8PT3s",
+        "title": "[HD-01] Hướng Dẫn Đăng Nhập & Làm Quen Giao Diện WebApp Học Viên"
+      },
+      "learn": {
+        "code": "HD02",
+        "id": "ZNQkEEL07uc",
+        "url": "https://www.youtube.com/watch?v=ZNQkEEL07uc",
+        "title": "[HD-02] Hướng Dẫn Học Bài Hằng Ngày & Chuyển Đổi Giản Thể - Phồn Thể"
+      },
+      "reverse_fsrs": {
+        "code": "HD04",
+        "id": "QZJ7w0B5RUw",
+        "url": "https://www.youtube.com/watch?v=QZJ7w0B5RUw",
+        "title": "[HD-04] Hướng Dẫn Ôn Tập Thẻ Nhớ Flashcard FSRS & Học Ngược Trung - Việt"
+      },
+      "write_speak": {
+        "code": "HD03",
+        "id": "okgBZa9aOLk",
+        "url": "https://www.youtube.com/watch?v=okgBZa9aOLk",
+        "title": "[HD-03] Hướng Dẫn Luyện Viết Chữ Hán Bằng Tay & Chấm Điểm Phát Âm"
+      },
+      "pro_tools": {
+        "code": "HD05",
+        "id": "pXM7jDBk7UU",
+        "url": "https://www.youtube.com/watch?v=pXM7jDBk7UU",
+        "title": "[HD-05] Hướng Dẫn Từ Điển, Pinyin - Chú Âm, Shadowing & Thi Thử Quốc Tế 6 Cấp Độ"
+      },
+      "tips": {
+        "code": "HD06",
+        "id": "ngqPDtsnQIw",
+        "url": "https://www.youtube.com/watch?v=ngqPDtsnQIw",
+        "title": "[HD-06] Bí Quyết Tự Học Tiếng Trung Nhớ Lâu & Duy Trì Chuỗi Học Mỗi Ngày"
+      }
+    },
+    "guideVideoCount": 6,
     "hasGuideVideos": true
-  }
+  },
+  "exam_pdf_count": 7,
+  "exam_pdf_folder_url": "https://drive.google.com/drive/folders/1k_W855OgnMIqHjiVLFGZbHfkSBGMCt7a"
 }
