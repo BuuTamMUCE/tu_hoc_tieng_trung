@@ -1,14 +1,12 @@
 {
-  "updated_at": "2026-12-17T01:32:58.083Z",
-  "source": "AppsScript_v15.9-Clean",
-  "count": 5,
-  "videos": {
-    "1": "XFrAT71Qjzg",
-    "2": "3X1aheBT-dM",
-    "3": "ibfGmd2_jqo",
-    "4": "dGGnSYFn7oY",
-    "5": "IYILXVQ3_Wo"
-  },
+  "version": "v15.9",
+  "updatedAt": "2026-12-17 19:35:22 GMT+7",
+  "syncMode": "YouTube RSS",
+  "channelId": "UChlNb-OnZ2dfwuRIOlJi4Nw",
+  "channelName": "Tự Học Tiếng Trung ( Youtube Channel)",
+  "channelUrl": "https://www.youtube.com/channel/UChlNb-OnZ2dfwuRIOlJi4Nw?sub_confirmation=1",
+  "totalVideos": 5,
+  "totalGuides": 6,
   "guides": {
     "welcome": {
       "code": "HD01",
@@ -46,5 +44,12 @@
       "url": "https://www.youtube.com/watch?v=ngqPDtsnQIw",
       "title": "[HD-06] Bí Quyết Tự Học Tiếng Trung Nhớ Lâu & Duy Trì Chuỗi Học Mỗi Ngày"
     }
+  },
+  "videos": {
+    "1": "XFrAT71Qjzg",
+    "2": "3X1aheBT-dM",
+    "3": "ibfGmd2_jqo",
+    "4": "dGGnSYFn7oY",
+    "5": "5YgthyVatAY"
   }
 }
