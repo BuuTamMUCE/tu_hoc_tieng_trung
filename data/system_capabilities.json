@@ -1,9 +1,8 @@
 {
-  "updated_at": "2026-12-15T07:00:12.495Z",
-  "version": "v15.9",
+  "updated_at": "2026-12-17T00:35:00Z",
+  "version": "v15.9-Clean",
   "capabilities": {
-    "version": "v15.9",
-    "checkedAt": "15/12/2026 14:00",
+    "version": "v15.9-Clean",
     "hasBackend": true,
     "availableYears": [
       1,
@@ -16,54 +15,10 @@
     "missingYears": [],
     "lessonJsonCount": 6,
     "hasLessonDataOnDrive": true,
-    "scheduledRowsCount": 1095,
-    "publishedVideoCount": 72,
+    "hasMockExamsJson": true,
+    "hasGitHubCdn": true,
+    "githubRepo": "BuuTamMUCE/tu_hoc_tieng_trung",
     "hasVideos": true,
-    "hasGeminiAI": true,
-    "hasBotTelegram": true,
-    "hasTelegramToken": true,
-    "socialFlags": {
-      "youtube": true,
-      "telegramGroup": true,
-      "telegramBot": true,
-      "zalo": true,
-      "facebookGroup": false,
-      "facebookFanpage": false,
-      "tiktok": false,
-      "instagram": false
-    },
-    "activeSocialCount": 4,
-    "studentCount": 6,
-    "hasWebAppUrl": true,
-    "guideVideos": {
-      "write_speak": {
-        "code": "HD03",
-        "id": "okgBZa9aOLk",
-        "url": "https://www.youtube.com/watch?v=okgBZa9aOLk",
-        "title": "[HD-03] Hướng Dẫn Luyện Viết Chữ Hán Bằng Tay & Chấm Điểm Phát Âm"
-      },
-      "reverse_fsrs": {
-        "code": "HD04",
-        "id": "QZJ7w0B5RUw",
-        "url": "https://www.youtube.com/watch?v=QZJ7w0B5RUw",
-        "title": "[HD-04] Hướng Dẫn Ôn Tập Thẻ Nhớ Flashcard FSRS & Học Ngược Trung - Việt"
-      },
-      "pro_tools": {
-        "code": "HD05",
-        "id": "pXM7jDBk7UU",
-        "url": "https://www.youtube.com/watch?v=pXM7jDBk7UU",
-        "title": "[HD-05] Hướng Dẫn Từ Điển, Pinyin - Chú Âm, Shadowing & Thi Thử Quốc Tế 6 Cấp Độ"
-      },
-      "tips": {
-        "code": "HD06",
-        "id": "ngqPDtsnQIw",
-        "url": "https://www.youtube.com/watch?v=ngqPDtsnQIw",
-        "title": "[HD-06] Bí Quyết Tự Học Tiếng Trung Nhớ Lâu & Duy Trì Chuỗi Học Mỗi Ngày"
-      }
-    },
-    "guideVideoCount": 4,
     "hasGuideVideos": true
-  },
-  "exam_pdf_count": 7,
-  "exam_pdf_folder_url": "https://drive.google.com/drive/folders/1k_W855OgnMIqHjiVLFGZbHfkSBGMCt7a"
+  }
 }
