@@ -1,11 +1,11 @@
 {
   "version": "v15.9",
-  "updatedAt": "2026-12-24 12:18:32 GMT+7",
+  "updatedAt": "2026-12-24 20:27:15 GMT+7",
   "syncMode": "YouTube RSS",
   "channelId": "UChlNb-OnZ2dfwuRIOlJi4Nw",
   "channelName": "Tự Học Tiếng Trung ( Youtube Channel)",
   "channelUrl": "https://www.youtube.com/channel/UChlNb-OnZ2dfwuRIOlJi4Nw?sub_confirmation=1",
-  "totalVideos": 11,
+  "totalVideos": 12,
   "totalGuides": 6,
   "guides": {
     "welcome": {
@@ -56,6 +56,7 @@
     "8": "ENOtqUJSZvY",
     "9": "XNmVacGoHk4",
     "10": "wncF41WSUfI",
-    "11": "jyvzlkZ3ZgI"
+    "11": "jyvzlkZ3ZgI",
+    "12": "ffc4myOrgaQ"
   }
 }
